@@ -1,0 +1,89 @@
+versao: 1
+marca:
+  nome: "THE BUSINESS OF SPORTS"
+  slug: tbos
+  descricao: "Sport as the cultural territory where high-value brands are built. Athletes are the new creatives."
+  perfis: {site: "", instagram: "thebusiness.ofsports", tiktok: "", youtube_channel_id: "", linkedin: "", x: ""}
+objetivos: [conteudo, lancamentos, benchmark]
+leitor: {quem: "eu", tempo_min: 5}
+idioma: pt-BR
+fuso: America/Sao_Paulo
+pais: BR
+pasta_absoluta: /Users/moallc./Documents/rotina
+concorrentes:
+  - slug: mkt-esportivo
+    nome: "MKT Esportivo"
+    prioridade: alta
+    cor: "#1F5FBF"
+    canais:
+      site: "https://www.mktesportivo.com"
+      site_loja: ""
+      blog_rss: "https://www.mktesportivo.com/feed"
+      instagram: "mktesportivo"
+      tiktok: ""
+      youtube_channel_id: ""
+      linkedin: "https://www.linkedin.com/company/mktesportivo"
+      x: ""
+      ads_library: null
+      ads_page_id: ""
+    confianca: {instagram: alta, site: alta}
+    notas: "Publica ~12 artigos/dia. Mistura hard news B2B com 'Onde Assistir' (SEO) e 'Cupom de Desconto' (afiliado). Faz posts em colaboracao com contas verticais (@playcallbrasil). YouTube e TikTok existem mas ficaram fora do escopo."
+  - slug: "433"
+    nome: "433"
+    prioridade: alta
+    cor: "#C2185B"
+    canais:
+      site: "https://www.433football.com"
+      site_loja: ""
+      blog_rss: ""
+      instagram: "433"
+      tiktok: ""
+      youtube_channel_id: ""
+      linkedin: "https://www.linkedin.com/company/by433"
+      x: "https://x.com/433"
+      ads_library: null
+      ads_page_id: ""
+    confianca: {instagram: alta, site: alta}
+    notas: "Site e institucional (media kit): 120M+ seguidores somados, 14,4% eng sobre alcance. Sem RSS - entra por diff de pagina. YouTube @433 cai no canal holandes 433NL, parado desde 2020: fora do escopo por decisao no setup."
+  - slug: players
+    nome: "Players"
+    prioridade: alta
+    cor: "#0F7B6C"
+    canais:
+      site: "https://players.co"
+      site_loja: ""
+      blog_rss: "https://players.co/feed/"
+      instagram: "players"
+      tiktok: ""
+      youtube_channel_id: ""
+      linkedin: ""
+      x: ""
+      ads_library: null
+      ads_page_id: ""
+    confianca: {instagram: alta, site: alta}
+    notas: "Revista de Carine Roitfeld e Vladimir Restoin Roitfeld - 'The New Playbook for Sports and Fashion'. Site publica ensaio longo a cada 1-2 semanas; Instagram e diario. Edicao 3 'Power to Fandom' anunciada na bio."
+metodo_coleta:
+  instagram: publico
+  site: rss_e_diff
+entrega:
+  horario: "08:00"
+  resumo_semanal: segunda
+  alertas: {canal: nenhum, destino: ""}
+navegador:
+  tipo: playwright
+  perfil: /Users/moallc./.radar/browser-profile
+  instalado_em: "2026-08-19"
+rotina:
+  modo: local
+  status: criada
+  mecanismo: scheduled-tasks
+  id: radar-tbos
+  cron: "0 8 * * *"        # o agendador aplica atraso fixo: horario efetivo 08:05
+  skill_path: /Users/moallc./.agents/skills/radar
+  cli: claude
+  agente_setup: claude
+limiares:
+  viral_multiplo: 3
+  queda_seguidores_pct: -1
+baseline_feito: true
+ultimo_run: "2026-08-19"

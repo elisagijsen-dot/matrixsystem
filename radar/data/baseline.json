@@ -1,0 +1,82 @@
+{
+ "gerado_em": "2026-08-19T20:45:00-03:00",
+ "janela_dias": 14,
+ "medianas": {
+  "433": {
+   "instagram": {
+    "likes": 285000,
+    "comentarios": 640,
+    "views": null,
+    "eng_rate": 0.0043,
+    "n_posts": 12
+   }
+  },
+  "mkt-esportivo": {
+   "instagram": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "eng_rate": null,
+    "n_posts": 10
+   }
+  },
+  "players": {
+   "instagram": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "eng_rate": null,
+    "n_posts": 9
+   }
+  },
+  "tbos": {
+   "instagram": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "eng_rate": null,
+    "n_posts": 0
+   }
+  }
+ },
+ "cadencia_posts_dia": {
+  "433": 0.86,
+  "mkt-esportivo": 0.71,
+  "players": 0.64,
+  "tbos": 0.0
+ },
+ "seguidores_serie": {
+  "433": {
+   "instagram": [
+    {
+     "data": "2026-08-19",
+     "valor": 79700000
+    }
+   ]
+  },
+  "mkt-esportivo": {
+   "instagram": [
+    {
+     "data": "2026-08-19",
+     "valor": 136000
+    }
+   ]
+  },
+  "players": {
+   "instagram": [
+    {
+     "data": "2026-08-19",
+     "valor": 71300
+    }
+   ]
+  },
+  "tbos": {
+   "instagram": [
+    {
+     "data": "2026-08-19",
+     "valor": 1994
+    }
+   ]
+  }
+ }
+}

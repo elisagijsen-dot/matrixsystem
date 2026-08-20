@@ -1,0 +1,1146 @@
+{
+ "meta": {
+  "marca": {
+   "nome": "THE BUSINESS OF SPORTS",
+   "slug": "tbos",
+   "cor": "#D64B2A"
+  },
+  "concorrentes": [
+   {
+    "slug": "mkt-esportivo",
+    "nome": "MKT Esportivo",
+    "cor": "#1F5FBF",
+    "prioridade": "alta"
+   },
+   {
+    "slug": "433",
+    "nome": "433",
+    "cor": "#C2185B",
+    "prioridade": "alta"
+   },
+   {
+    "slug": "players",
+    "nome": "Players",
+    "cor": "#0F7B6C",
+    "prioridade": "alta"
+   }
+  ],
+  "edicao": 1,
+  "nav": {
+   "ontem": null,
+   "indice": "index.html",
+   "amanha": null
+  },
+  "objetivos": [
+   "conteudo",
+   "lancamentos",
+   "benchmark"
+  ],
+  "baseline_data": "2026-08-19",
+  "fontes": 8,
+  "fuso": "America/Sao_Paulo",
+  "formula": "leitura de narrativa; métricas só onde a fonte pública expõe (433). eng_rate = (likes+comentários)/seguidores",
+  "janela_label": null,
+  "baseline_hoje": true,
+  "ocultar_secoes_vazias": true
+ },
+ "data": "2026-08-19",
+ "gerado_em": "2026-08-19T20:45:00-03:00",
+ "janela": {
+  "de": "2026-08-05T00:00:00-03:00",
+  "ate": "2026-08-19T20:45:00-03:00"
+ },
+ "parcial": false,
+ "lead": "Os três contam histórias diferentes sobre a mesma virada — o esporte lido como cultura, não como resultado — e a sua conta está em silêncio há 47 dias.",
+ "kpis": {
+  "delta_eng_7d": null
+ },
+ "perfis": [
+  {
+   "slug": "433",
+   "canal": "instagram",
+   "handle": "433",
+   "url": "https://www.instagram.com/433/",
+   "seguidores": 79700000,
+   "estimado": false,
+   "vs_data": null,
+   "delta_dia": null,
+   "delta_7d_pct": null,
+   "posts_periodo": 12,
+   "eng_medio": 0.0043,
+   "serie_14d": null,
+   "coletado": true,
+   "metodo": "publico",
+   "erro": null
+  },
+  {
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "handle": "mktesportivo",
+   "url": "https://www.instagram.com/mktesportivo/",
+   "seguidores": 136000,
+   "estimado": false,
+   "vs_data": null,
+   "delta_dia": null,
+   "delta_7d_pct": null,
+   "posts_periodo": 10,
+   "eng_medio": null,
+   "serie_14d": null,
+   "coletado": true,
+   "metodo": "publico",
+   "erro": null
+  },
+  {
+   "slug": "players",
+   "canal": "instagram",
+   "handle": "players",
+   "url": "https://www.instagram.com/players/",
+   "seguidores": 71300,
+   "estimado": false,
+   "vs_data": null,
+   "delta_dia": null,
+   "delta_7d_pct": null,
+   "posts_periodo": 9,
+   "eng_medio": null,
+   "serie_14d": null,
+   "coletado": true,
+   "metodo": "publico",
+   "erro": null
+  },
+  {
+   "slug": "tbos",
+   "canal": "instagram",
+   "handle": "thebusiness.ofsports",
+   "url": "https://www.instagram.com/thebusiness.ofsports/",
+   "seguidores": 1994,
+   "estimado": false,
+   "vs_data": null,
+   "delta_dia": null,
+   "delta_7d_pct": null,
+   "posts_periodo": 0,
+   "eng_medio": null,
+   "serie_14d": null,
+   "coletado": true,
+   "metodo": "publico",
+   "erro": null
+  }
+ ],
+ "posts": [
+  {
+   "id": "ig_DcOmlrsgvT1",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOmlrsgvT1/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Lautaro Martínez vira alvo número 1 do Barcelona depois que Álvarez travou",
+   "gancho": "BREAKING em caixa alta, crédito ao jornalista da fonte",
+   "cta": null,
+   "metricas": {
+    "likes": 579000,
+    "comentarios": 4098,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.007316,
+   "vs_mediana_14d": 2.03,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcO0DjUqfTs",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcO0DjUqfTs/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Cancelo já fardado com a 2 mas sem poder ser apresentado: papelada não saiu a tempo",
+   "gancho": "O constrangimento como conteúdo",
+   "cta": null,
+   "metricas": {
+    "likes": 385000,
+    "comentarios": 877,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.004842,
+   "vs_mediana_14d": 1.35,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOow2ti6VN",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcOow2ti6VN/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Camp Nou cantando RODRI PEDRI em loop",
+   "gancho": "A legenda é literalmente o canto repetido seis vezes",
+   "cta": null,
+   "metricas": {
+    "likes": 298000,
+    "comentarios": 572,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.003746,
+   "vs_mediana_14d": 1.05,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOsfKegkkU",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOsfKegkkU/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Tottenham trabalha em dobradinha por Marmoush e Savinho",
+   "gancho": "BREAKING + números de pedida (£ 85M)",
+   "cta": null,
+   "metricas": {
+    "likes": 272000,
+    "comentarios": 1163,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.003427,
+   "vs_mediana_14d": 0.95,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOv0e9C64c",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcOv0e9C64c/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "A arquibancada canta o nome do Rodri",
+   "gancho": "Som do estádio como protagonista, sem narração",
+   "cta": null,
+   "metricas": {
+    "likes": 236000,
+    "comentarios": 647,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.002969,
+   "vs_mediana_14d": 0.83,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOygP9gvDT",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOygP9gvDT/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Rodri é um homem muito feliz",
+   "gancho": "Quatro palavras e um rosto",
+   "cta": null,
+   "metricas": {
+    "likes": 253000,
+    "comentarios": 459,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.00318,
+   "vs_mediana_14d": 0.89,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcO_i1nEfny",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcO_i1nEfny/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Barcelona leva o Joan Gamper pela 48ª vez; garoto de 18 anos marca contra o clube de infância",
+   "gancho": "Placar vira narrativa de formação",
+   "cta": null,
+   "metricas": {
+    "likes": 182000,
+    "comentarios": 693,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.002292,
+   "vs_mediana_14d": 0.64,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcO4-CBRuK9",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcO4-CBRuK9/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Raphinha capitão",
+   "gancho": "Duas palavras e a braçadeira",
+   "cta": null,
+   "metricas": {
+    "likes": 105000,
+    "comentarios": 511,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.001324,
+   "vs_mediana_14d": 0.37,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcPCP_KxE9P",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcPCP_KxE9P/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Espírito de equipe do time do Flick lido pelas caras dos jogadores",
+   "gancho": "Convida a olhar o rosto, não o lance",
+   "cta": null,
+   "metricas": {
+    "likes": 17000,
+    "comentarios": 122,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.000215,
+   "vs_mediana_14d": 0.06,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcG0bCPAoLz",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcG0bCPAoLz/",
+   "publicado_em": "2026-08-16",
+   "hora_desconhecida": true,
+   "tema": "Cristiano diz à Vogue que este é provavelmente seu último ano no futebol",
+   "gancho": "A própria conta reage: NÃO ESTOU PRONTO PRA ISSO",
+   "cta": null,
+   "metricas": {
+    "likes": 2000000,
+    "comentarios": 12000,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.025245,
+   "vs_mediana_14d": 7.02,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db_fvuFRtyT",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/Db_fvuFRtyT/",
+   "publicado_em": "2026-08-13",
+   "hora_desconhecida": true,
+   "tema": "Cristiano recém-casado e de visual novo antes da temporada",
+   "gancho": "Vida pessoal do atleta como matéria esportiva",
+   "cta": null,
+   "metricas": {
+    "likes": 2000000,
+    "comentarios": 9176,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.025209,
+   "vs_mediana_14d": 7.02,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db8fN7aAnjh",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/Db8fN7aAnjh/",
+   "publicado_em": "2026-08-12",
+   "hora_desconhecida": true,
+   "tema": "O mundo do futebol manda força para Messi",
+   "gancho": "Uma frase, sem contexto: o público preenche",
+   "cta": null,
+   "metricas": {
+    "likes": 2000000,
+    "comentarios": 2485,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.025125,
+   "vs_mediana_14d": 7.02,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOoOk3jmKP",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOoOk3jmKP/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Premier League volta com nove clubes sob novos técnicos e a era pós-Guardiola no City",
+   "gancho": "Serviço editorial em carrossel, não hard news",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcLnemPMUld",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcLnemPMUld/",
+   "publicado_em": "2026-08-18",
+   "hora_desconhecida": true,
+   "tema": "Awake NY e Jordan Brand na terceira colab, celebrando 35 anos do Air Jordan 6",
+   "gancho": "Memória do fundador na cultura de bootleg de Nova York vira o produto",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcGv7SmDAMP",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcGv7SmDAMP/",
+   "publicado_em": "2026-08-16",
+   "hora_desconhecida": true,
+   "tema": "THE WEEKLY DOWNLOAD: recorde de Makhachev, cinturões de Claressa Shields, primeiro título da WLL",
+   "gancho": "Série semanal fixa que costura esportes fora do futebol",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcBfejNupQy",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcBfejNupQy/",
+   "publicado_em": "2026-08-14",
+   "hora_desconhecida": true,
+   "tema": "Teaser de filme próprio assinado como A JP MILALLEF FILM",
+   "gancho": "Crédito de direção no lugar do crédito de marca",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db_Akm-qCAk",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/Db_Akm-qCAk/",
+   "publicado_em": "2026-08-13",
+   "hora_desconhecida": true,
+   "tema": "Scugnizzo: The Agony and The Ecstasy — curta dirigido, em breve",
+   "gancho": "Anúncio de filme, não de edição",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db8byk8MNkP",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/Db8byk8MNkP/",
+   "publicado_em": "2026-08-12",
+   "hora_desconhecida": true,
+   "tema": "Segundo teaser do mesmo curta Scugnizzo em 24h",
+   "gancho": "Repetição deliberada para instalar o título",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db8RaKpDBX2",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/Db8RaKpDBX2/",
+   "publicado_em": "2026-08-12",
+   "hora_desconhecida": true,
+   "tema": "USTA fatura US$ 623,8 mi e acumula caixa recorde enquanto um dia de US Open passa de US$ 600",
+   "gancho": "Põe a receita da entidade ao lado do preço do sanduíche",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db6DSeiDOdn",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/Db6DSeiDOdn/",
+   "publicado_em": "2026-08-11",
+   "hora_desconhecida": true,
+   "tema": "O esporte é romântico: a era do estatístico pós-Moneyball está acabando e o romance volta pelo entretenimento",
+   "gancho": "Tese de cultura, ancorada em Heated Rivalry",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DbzDn2sDGkc",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DbzDn2sDGkc/",
+   "publicado_em": "2026-08-08",
+   "hora_desconhecida": true,
+   "tema": "Bola da Mão de Deus vai a leilão podendo passar de US$ 10 mi, 4× o valor de 2022",
+   "gancho": "Memorabilia tratada como classe de ativo",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcO9zlBGyCh",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "estatico",
+   "url": "https://www.instagram.com/p/DcO9zlBGyCh/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Transmissões da NBA movimentaram US$ 2,11 bi em publicidade, alta de 38%",
+   "gancho": "Número grande no card, explicação na legenda",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcO3KP8DKx4",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "estatico",
+   "url": "https://www.instagram.com/p/DcO3KP8DKx4/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "LiveModeTV estreia em Portugal com Champions e Premier League de graça no YouTube",
+   "gancho": "Primeiro canal da LiveMode fora do Brasil",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOu3zDMsC4",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcOu3zDMsC4/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Como a NFL escolhe quais franquias ativa no Brasil: popularidade, produto, base e Game Pass",
+   "gancho": "Abre a metodologia da liga",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcObKlgnxUF",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcObKlgnxUF/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Guaraná Antarctica constrói território próprio em games com a Liga Guaraná",
+   "gancho": "Entrevista exclusiva com o diretor de marketing",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOPrxmiIIr",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOPrxmiIIr/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "TikTok amplia atuação no basquete com NBA e WNBA mirando creators",
+   "gancho": "Plataforma virando co-produtora de liga",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOK29snMNw",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOK29snMNw/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "GM da NFL no Brasil diz que o país deve virar o maior mercado internacional da liga",
+   "gancho": "Post em colaboração com conta vertical (@playcallbrasil)",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcMahCisS_b",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "estatico",
+   "url": "https://www.instagram.com/p/DcMahCisS_b/",
+   "publicado_em": "2026-08-18",
+   "hora_desconhecida": true,
+   "tema": "Quarta temporada de Ted Lasso bate recorde de estreia na Apple TV com 296,6 mi de minutos",
+   "gancho": "Esporte como IP de entretenimento, medido em minutos",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcMWDqZMOQi",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcMWDqZMOQi/",
+   "publicado_em": "2026-08-18",
+   "hora_desconhecida": true,
+   "tema": "Reviravolta de renovação: clube anuncia saída, torcida pressiona, atleta renova por menos",
+   "gancho": "Narra a novela sem citar nomes no texto",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcM514JhFb3",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcM514JhFb3/",
+   "publicado_em": "2026-08-16",
+   "hora_desconhecida": true,
+   "tema": "Vale a pena investir numa Copa? AB InBev cresce 5,6% de receita no 2º trimestre",
+   "gancho": "Pergunta direta como gancho de ROI",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcBYE0IsZ48",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "estatico",
+   "url": "https://www.instagram.com/p/DcBYE0IsZ48/",
+   "publicado_em": "2026-08-14",
+   "hora_desconhecida": true,
+   "tema": "Barclays WSL ganha Fantasy oficial nas duas divisões do futebol feminino inglês",
+   "gancho": "Produto de engajamento como notícia",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "site_portsfandomishorny",
+   "slug": "players",
+   "canal": "site",
+   "formato": "artigo",
+   "url": "https://players.co/2026/08/11/the-new-face-of-sports-fandom-is-horny/",
+   "publicado_em": "2026-08-11",
+   "hora_desconhecida": true,
+   "tema": "Ensaio: a nova cara do fã de esporte passa pelo desejo e pela ficção romântica",
+   "gancho": "Mesma tese do post de 11/08, desenvolvida em texto longo",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "rss"
+  },
+  {
+   "id": "site_rizacoesmunicipais",
+   "slug": "mkt-esportivo",
+   "canal": "site",
+   "formato": "artigo",
+   "url": "https://www.mktesportivo.com/2026/08/operacao-investiga-r-50-bilhoes-movimentados-por-37-bets-com-autorizacoes-municipais/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Operação investiga R$ 50 bi movimentados por 37 bets com autorização municipal",
+   "gancho": "Risco regulatório no maior anunciante do esporte brasileiro",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "rss"
+  },
+  {
+   "id": "site_rbowlinternacional",
+   "slug": "mkt-esportivo",
+   "canal": "site",
+   "formato": "artigo",
+   "url": "https://www.mktesportivo.com/2026/08/nfl-projeta-equipe-fora-dos-estados-unidos-e-super-bowl-internacional/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "NFL projeta equipe sediada fora dos EUA e Super Bowl internacional",
+   "gancho": "Reforça a aposta da liga no Brasil no mesmo dia",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "rss"
+  },
+  {
+   "id": "site_lhoescomtorcedores",
+   "slug": "mkt-esportivo",
+   "canal": "site",
+   "formato": "artigo",
+   "url": "https://www.mktesportivo.com/2026/08/clubes-da-laliga-projetam-receita-de-e-380-milhoes-com-torcedores/",
+   "publicado_em": "2026-08-14",
+   "hora_desconhecida": true,
+   "tema": "Clubes da LaLiga projetam € 380 mi de receita vinda de torcedores",
+   "gancho": "Monetização direta de fã, mesmo tema do post da Players sobre US Open",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "rss"
+  }
+ ],
+ "youtube": [],
+ "site": [],
+ "anuncios": [],
+ "mencoes": [],
+ "padroes": [
+  {
+   "texto": "A Copa de 2026 é o campo gravitacional dos três: a Players já publicou história tática, comida, estádios e “90 minutos e uma vida”; a MKT mede ROI de Copa pela AB InBev e leva Champions a Portugal. Ninguém está tratando a Copa como pauta de marca.",
+   "slugs": [
+    "players",
+    "mkt-esportivo"
+   ],
+   "tipo": "tema"
+  },
+  {
+   "texto": "Esporte como IP de entretenimento aparece em três roupagens no mesmo período: recorde do Ted Lasso na Apple TV (MKT), tese do romance pós-Moneyball (Players) e o curta próprio Scugnizzo (Players). É a mesma virada, contada por ângulos diferentes.",
+   "slugs": [
+    "mkt-esportivo",
+    "players"
+   ],
+   "tipo": "tema"
+  },
+  {
+   "texto": "Tensão de acesso: a Players põe a receita recorde da USTA ao lado do US Open a US$ 600 por dia, e a LaLiga projeta € 380 mi vindos de torcedor; a 433 vende o oposto — acesso emocional grátis e ilimitado. Os dois extremos do mesmo problema.",
+   "slugs": [
+    "players",
+    "433",
+    "mkt-esportivo"
+   ],
+   "tipo": "tema"
+  },
+  {
+   "texto": "Formato: a 433 posta 9 vezes num dia com legenda de até quatro palavras em caixa alta unicode; a MKT posta 6 vezes com card de manchete e legenda longa explicativa; a Players posta 1 por dia com texto de revista. Três apostas opostas sobre o que segura atenção.",
+   "slugs": [
+    "433",
+    "mkt-esportivo",
+    "players"
+   ],
+   "tipo": "formato"
+  },
+  {
+   "texto": "Ninguém ocupa o território do atleta como autor. A 433 trata o atleta como ícone, a Players como sujeito de moda, a MKT como ativo comercial — nenhuma como criador. É exatamente a tese “athletes are the new creatives”.",
+   "slugs": [
+    "433",
+    "players",
+    "mkt-esportivo"
+   ],
+   "tipo": "tema"
+  },
+  {
+   "texto": "A MKT está diluindo a marca editorial: de 60 artigos dos últimos 5 dias, 11 são “Onde Assistir” (SEO) e 5 são “Cupom de Desconto” (afiliado) — mais de um quarto do volume não é jornalismo de negócio.",
+   "slugs": [
+    "mkt-esportivo"
+   ],
+   "tipo": "formato"
+  }
+ ],
+ "oportunidades": [
+  {
+   "n": 1,
+   "acao": "Responder publicamente à tese do romance pós-Moneyball da Players com o seu recorte: se a era do estatístico acabou, quem escreve a próxima história é o atleta — não o clube nem a marca. É o argumento de “athletes are the new creatives” com um gancho já validado por eles.",
+   "baseado_em": "https://www.instagram.com/p/Db6DSeiDOdn/",
+   "esforco": "baixo"
+  },
+  {
+   "n": 2,
+   "acao": "Fazer o caso Guaraná Antarctica × Liga Guaraná pelo ângulo que a MKT não fez: eles publicaram a entrevista com o diretor de marketing como notícia de patrocínio; a leitura que falta é por que território próprio constrói mais valor de marca do que patrocínio comprado.",
+   "baseado_em": "https://www.instagram.com/p/DcObKlgnxUF/",
+   "esforco": "medio"
+  },
+  {
+   "n": 3,
+   "acao": "Ocupar NFL no Brasil antes que vire commodity: a MKT publicou três vezes no mesmo dia (metodologia de escolha de franquia, projeção de equipe fora dos EUA, GM dizendo que o Brasil vira o maior mercado). Todos os ângulos são B2B; nenhum trata de que marcas brasileiras vão ser construídas nessa janela.",
+   "baseado_em": "https://www.mktesportivo.com/2026/08/nfl-projeta-equipe-fora-dos-estados-unidos-e-super-bowl-internacional/",
+   "esforco": "medio"
+  }
+ ],
+ "alertas": [
+  {
+   "nivel": "vermelho",
+   "slug": "tbos",
+   "titulo": "Sua conta está parada há 47 dias",
+   "porque": "O último post da @thebusiness.ofsports é de 3 de julho. No mesmo período a 433 publicou 12 vezes, a MKT 10 e a Players 9 — e as três avançaram sobre temas que são do seu território (atleta, cultura, marca).",
+   "acao": "Escolher uma das três oportunidades abaixo e publicar esta semana. A de menor esforço é a resposta à tese da Players.",
+   "url": "https://www.instagram.com/thebusiness.ofsports/"
+  },
+  {
+   "nivel": "vermelho",
+   "slug": "players",
+   "titulo": "A Players está virando estúdio, não só revista",
+   "porque": "Dois teasers em 24h do curta Scugnizzo: The Agony and The Ecstasy, com crédito de direção no lugar do crédito de marca, mais um segundo teaser assinado como A JP MILALLEF FILM. Revista que produz filme próprio muda de categoria — e passa a competir por outro tipo de parceria.",
+   "acao": "Acompanhar o lançamento e mapear quem financia. Se houver marca por trás, é o modelo que você descreve na bio acontecendo na prática.",
+   "url": "https://www.instagram.com/p/Db_Akm-qCAk/"
+  },
+  {
+   "nivel": "amarelo",
+   "slug": "players",
+   "titulo": "Edição 3 — Power to Fandom — já está à venda",
+   "porque": "Anunciada na bio do Instagram deles. O tema da edição (poder do fã) é o mesmo que atravessa os posts sobre USTA, US Open e romance esportivo — a revista e o Instagram estão sincronizados numa tese só.",
+   "acao": "Ler o índice da edição antes de definir sua próxima pauta, pra não repetir o recorte deles.",
+   "url": "https://players.co/"
+  },
+  {
+   "nivel": "amarelo",
+   "slug": "mkt-esportivo",
+   "titulo": "Regulação de apostas pode mexer com o maior anunciante do esporte brasileiro",
+   "porque": "Operação investiga R$ 50 bilhões movimentados por 37 bets com autorização municipal. Aposta é hoje a principal fonte de patrocínio do futebol brasileiro; um aperto muda o mapa de quem patrocina o quê.",
+   "acao": "Vale acompanhar como pauta de fundo — se o dinheiro de bet encolher, abre espaço pra marcas de consumo voltarem ao esporte.",
+   "url": "https://www.mktesportivo.com/2026/08/operacao-investiga-r-50-bilhoes-movimentados-por-37-bets-com-autorizacoes-municipais/"
+  }
+ ],
+ "tldr": [
+  "A Players deixou de ser só revista: dois teasers em 24h de um curta próprio, assinado como filme de diretor e não como conteúdo de marca.",
+  "A tese da Players em 11/08 — o esporte é romântico, a era do estatístico acabou — é a coisa mais próxima do seu território que apareceu na janela, e está sem resposta.",
+  "A MKT bateu três vezes em NFL no Brasil no mesmo dia, todas por ângulo B2B; ninguém leu o movimento pelo lado de construção de marca.",
+  "A 433 postou 9 vezes só hoje com legendas de até quatro palavras — o oposto exato da aposta editorial da Players, que postou uma vez.",
+  "Sua conta está parada há 47 dias enquanto os três publicaram 31 vezes na janela."
+ ],
+ "resumo_semana": null,
+ "log": [
+  {
+   "slug": "433",
+   "canal": "instagram",
+   "status": "ok",
+   "metodo": "publico",
+   "motivo": "12 posts com curtidas e comentários visíveis na meta pública; sem hora, só data"
+  },
+  {
+   "slug": "433",
+   "canal": "site",
+   "status": "ok",
+   "metodo": "snapshot",
+   "motivo": "433football.com capturado; sem RSS — diff começa amanhã"
+  },
+  {
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "status": "parcial",
+   "metodo": "publico",
+   "motivo": "10 posts com legenda; curtidas e comentários não expostos sem login"
+  },
+  {
+   "slug": "mkt-esportivo",
+   "canal": "site",
+   "status": "ok",
+   "metodo": "rss",
+   "motivo": "60 artigos em 6 páginas do feed, cobrindo 14 a 19 de agosto"
+  },
+  {
+   "slug": "players",
+   "canal": "instagram",
+   "status": "parcial",
+   "metodo": "publico",
+   "motivo": "9 posts com legenda; 1 sem legenda (DcBfejNupQy); métricas não expostas sem login"
+  },
+  {
+   "slug": "players",
+   "canal": "site",
+   "status": "ok",
+   "metodo": "rss",
+   "motivo": "10 artigos; publica a cada 1–2 semanas"
+  },
+  {
+   "slug": "tbos",
+   "canal": "instagram",
+   "status": "ok",
+   "metodo": "publico",
+   "motivo": "nenhum post na janela — último em 03/07/2026"
+  },
+  {
+   "slug": "tbos",
+   "canal": "site",
+   "status": "falhou",
+   "metodo": "nenhum",
+   "motivo": "marca sem site cadastrado"
+  }
+ ]
+}

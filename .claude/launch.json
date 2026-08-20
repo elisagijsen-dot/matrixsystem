@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "radar",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd /Users/moallc./Documents/rotina/radar && exec python3 -m http.server 8788"],
+      "port": 8788
+    }
+  ]
+}

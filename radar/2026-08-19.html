@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Radar</title>
+<script>(function(){try{var t=localStorage.getItem('radar-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<style>
+/* ——— Dossiê · tokens ——— */
+:root{
+  --paper:#F3EFE6;--paper-2:#EAE4D6;--ink:#151310;--ink-2:#5E574C;--ink-3:#8F877A;
+  --rule:rgba(21,19,16,.16);--rule-2:rgba(21,19,16,.34);
+  --accent:#D64B2A;--accent-ink:#8F2F17;
+  --red:#C8371A;--amber:#B8860B;--green:#2E7D4F;
+  --red-ink:#A82D14;--amber-ink:#7A5A06;--green-ink:#25663F;
+  --display:"Bodoni Moda","Didot","Bodoni 72","Playfair Display","Libre Bodoni","Times New Roman",serif;
+  --body:"Charter","Iowan Old Style","Source Serif 4","Palatino",Georgia,serif;
+  --mono:"SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,Consolas,monospace;
+  --side:196px;--gutter:44px;--ease:cubic-bezier(.2,.7,.2,1);
+  --grain-blend:multiply;--stamp-blend:multiply;--img-blend:multiply;--on-color:#FFFFFF;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --paper:#14120F;--paper-2:#1C1915;--ink:#EDE7DA;--ink-2:#B3AB9C;--ink-3:#7C7568;
+    --rule:rgba(237,231,218,.16);--rule-2:rgba(237,231,218,.34);
+    --accent:#FF6B45;--accent-ink:#FFB59F;
+    --red:#E9633F;--amber:#D9A441;--green:#4FA070;
+    --red-ink:#F5866A;--amber-ink:#E4B45A;--green-ink:#7CC796;
+    --grain-blend:screen;--stamp-blend:normal;--img-blend:normal;--on-color:#14120F;color-scheme:dark;
+  }
+  :root:not([data-theme=light]) .i-sun{display:none}
+  :root:not([data-theme=light]) .i-moon{display:block}
+}
+:root[data-theme=dark]{
+  --paper:#14120F;--paper-2:#1C1915;--ink:#EDE7DA;--ink-2:#B3AB9C;--ink-3:#7C7568;
+  --rule:rgba(237,231,218,.16);--rule-2:rgba(237,231,218,.34);
+  --accent:#FF6B45;--accent-ink:#FFB59F;
+  --red:#E9633F;--amber:#D9A441;--green:#4FA070;
+  --red-ink:#F5866A;--amber-ink:#E4B45A;--green-ink:#7CC796;
+  --grain-blend:screen;--stamp-blend:normal;--img-blend:normal;--on-color:#14120F;color-scheme:dark;
+}
+:root[data-theme=dark] .i-sun{display:none}
+:root[data-theme=dark] .i-moon{display:block}
+.ibtn .i-moon{display:none}
+
+/* ——— base ——— */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3,h4{font-weight:400;margin:0}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.15em;display:inline-block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;font-family:var(--mono);font-size:12px;z-index:300}
+.skip:focus{left:8px}
+.sw{display:inline-block;width:10px;height:10px;background:var(--c,var(--ink-3));flex:none}
+.who{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.star{color:var(--accent);font-size:.8em;margin-left:2px}
+.cnt{color:var(--ink-3)}
+.lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.empty{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0;color:var(--ink-2);font-style:italic}
+.err{border:1px solid var(--red);border-left:3px solid var(--red);padding:12px 16px;font-family:var(--mono);font-size:12.5px;color:var(--red-ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:3px 9px;border:1px solid var(--rule-2);border-radius:2px;background:transparent;color:var(--ink);line-height:1.3;white-space:nowrap}
+.badge{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:2px;line-height:1.3;--b:var(--ink-3);--bi:var(--ink-2);background:color-mix(in srgb,var(--b) 14%,transparent);color:var(--bi)}
+.badge.vermelho{--b:var(--red);--bi:var(--red-ink)}
+.badge.amarelo{--b:var(--amber);--bi:var(--amber-ink)}
+.badge.verde{--b:var(--green);--bi:var(--green-ink)}
+.badge.novo{--b:var(--accent);--bi:var(--accent-ink)}
+.more{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule-2);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.more .ico{transition:transform .25s var(--ease)}
+.more:hover .ico,.card:hover .more .ico,.yt:hover .more .ico{transform:translate(2px,-2px)}
+.pos{color:var(--green-ink)}.neg{color:var(--red-ink)}
+mark{background:color-mix(in srgb,var(--accent) 24%,transparent);color:inherit;padding:0 2px;border-radius:1px}
+.rule-double{height:6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.rule-hair{border-top:1px solid var(--rule)}
+
+/* ——— chrome ——— */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1000;opacity:.05;mix-blend-mode:var(--grain-blend);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");background-size:240px 240px}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:120;transition:width .1s linear}
+.page{max-width:1400px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:var(--side) minmax(0,1fr);column-gap:var(--gutter)}
+main{min-width:0}
+
+/* side index */
+.side{position:sticky;top:0;align-self:start;height:100vh;padding:34px 0 24px;display:flex;flex-direction:column}
+.side-in{display:flex;flex-direction:column;height:100%}
+.side-brand{font-family:var(--display);font-size:22px;letter-spacing:.06em;line-height:1;margin-bottom:6px}
+.side-brand small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--ink-2);margin-top:8px}
+.side nav{margin-top:26px}
+.side ol{list-style:none;border-left:1px solid var(--rule)}
+.side li a{display:block;padding:6px 0 6px 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;color:var(--ink-2);text-decoration:none;position:relative;transition:color .2s var(--ease)}
+.side li a .n{color:var(--ink-3);margin-right:6px}
+.side li a:hover{color:var(--ink)}
+.side li a[aria-current]{color:var(--ink)}
+.side li a[aria-current] .n{color:var(--accent-ink)}
+.side li a[aria-current]::before{content:"";position:absolute;left:-1px;top:5px;bottom:5px;width:2px;background:var(--accent)}
+.side-tools{margin-top:auto;display:grid;gap:14px}
+.ibtn{width:34px;height:34px;border:1px solid var(--rule-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;border-radius:2px;padding:0}
+.ibtn .ico{width:16px;height:16px}
+.ibtn:hover{border-color:var(--ink)}
+.keys{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);line-height:2}
+kbd{font:inherit;border:1px solid var(--rule-2);padding:0 4px;border-radius:2px;color:var(--ink)}
+
+/* ——— masthead ——— */
+.masthead{padding-top:30px;position:relative}
+.mast-top{display:flex;justify-content:space-between;gap:16px;padding:10px 0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.mast-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 52px;align-items:end;padding:34px 0 38px;position:relative}
+.mast-date{display:flex;align-items:flex-end;gap:16px;line-height:.82;font-family:var(--display)}
+.d-day{font-size:clamp(112px,16.5vw,220px);letter-spacing:-.045em;color:var(--ink);font-feature-settings:"lnum"}
+.d-mon{display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
+.d-m{font-size:clamp(40px,5.8vw,74px);letter-spacing:.02em;line-height:.9}
+.d-y{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--ink-2)}
+.mast-text{padding-bottom:14px;max-width:44rem}
+.d-wd{font-family:var(--display);font-style:italic;font-size:clamp(22px,2.6vw,34px);color:var(--ink-2);margin-bottom:14px}
+.lead{font-size:clamp(19px,2vw,26px);line-height:1.32;text-wrap:pretty}
+.lead .l-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--accent-ink);text-transform:uppercase;display:block;margin-bottom:8px}
+.stamp{position:absolute;right:0;top:18px;transform:rotate(-7deg);font-family:var(--display);font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:2px solid var(--accent);outline:1px solid var(--accent);outline-offset:3px;padding:9px 18px 7px;line-height:1;opacity:.94;mix-blend-mode:var(--stamp-blend);white-space:nowrap}
+
+/* ——— o dia em 24h ——— */
+.dia{padding:22px 0 0}
+.dia-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px}
+.dia-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.dia-h .lbl-sub{color:var(--ink-3);letter-spacing:.06em;text-transform:none}
+.dia-h .lbl+.lbl{white-space:nowrap}
+.tl{position:relative;margin-top:14px}
+.tl-track{position:relative;height:112px;border-bottom:1px solid var(--ink)}
+.lane{position:absolute;left:0;right:0;height:0;border-top:1px dashed var(--rule)}
+.tick{position:absolute;bottom:0;width:1px;height:6px;background:var(--ink-3)}
+.tick.major{height:12px;background:var(--ink)}
+.tl-axis{position:relative;height:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-2)}
+.tl-axis span{position:absolute;transform:translateX(-50%);top:5px}
+.tl-axis span:first-child{transform:none}
+.tl-axis span:last-child{transform:translateX(-100%)}
+.tl-empty{position:absolute;inset:0;display:grid;place-items:center;font-style:italic;color:var(--ink-2);font-size:15px}
+.dot{position:absolute;border-radius:50%;transform:translate(-50%,-50%);animation:pop .55s var(--ease) backwards;box-shadow:0 0 0 1.5px var(--paper);opacity:.92;transition:transform .2s var(--ease),opacity .2s;display:block}
+.dot:hover,.dot:focus-visible{transform:translate(-50%,-50%) scale(1.18);opacity:1;z-index:2}
+.dot.hollow{background:transparent;border:1.5px solid var(--c);box-shadow:none;opacity:.85}
+.tl-nohour{display:flex;align-items:center;gap:14px;margin-top:8px;padding-top:6px;border-top:1px dashed var(--rule)}
+.tl-nh-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-2);white-space:nowrap}
+.tl-nh-track{position:relative;flex:1;min-width:0;height:24px}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-2)}
+.legend li{display:inline-flex;align-items:center;gap:7px}
+.thermo{margin-top:26px}
+.thermo-bar{display:flex;height:8px;gap:2px;margin-top:8px;background:var(--rule)}
+.thermo-bar i{display:block;min-width:0;background:var(--seg)}
+.thermo-bar.none{background:transparent;border-top:1px solid var(--rule);height:1px;margin-top:12px}
+.thermo-l{display:flex;gap:14px;margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-2);flex-wrap:wrap}
+.sq{display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--seg)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:16px}
+.kpi{background:var(--paper);padding:14px 16px 12px}
+.kpi-v{display:block;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:30px;line-height:1;letter-spacing:-.02em}
+.kpi-v small{display:block;font-size:11px;color:var(--ink-2);margin-top:6px;letter-spacing:.04em}
+.kpi-l{display:block;margin-top:9px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.daynav{margin-top:20px;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-2);display:flex;gap:12px;flex-wrap:wrap}
+.daynav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+.daynav a:hover{border-bottom-color:var(--ink)}
+.daynav .dis{color:var(--ink-3)}
+
+/* ——— sections ——— */
+.sec{margin-top:74px;scroll-margin-top:24px}
+.sec-h{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:26px;flex-wrap:wrap}
+.sec-n{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent-ink)}
+.sec-t{font-family:var(--display);font-size:clamp(28px,3vw,38px);letter-spacing:-.01em;line-height:1}
+.sec-meta{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+
+/* tldr */
+.tldr{list-style:none;max-width:54rem}
+.tldr li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--rule);font-size:19px;line-height:1.42}
+.tldr li:first-child{padding-top:0}
+.tldr .n{font-family:var(--mono);color:var(--accent-ink);font-size:13px;padding-top:6px;letter-spacing:.06em}
+
+/* alertas */
+.alerts{display:grid;gap:14px}
+.alert{border:1px solid var(--rule);border-left:3px solid var(--red);padding:18px 22px 18px 24px;display:grid;gap:12px}
+.alert.amarelo{border-left-color:var(--amber)}
+.alert-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.alert h3{font-family:var(--display);font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.005em}
+.alert-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.alert-cols p{margin-top:5px;font-size:16px;line-height:1.45}
+.alert-f{display:flex;justify-content:flex-end}
+
+/* placar */
+.placar-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.placar{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+.placar th,.placar td{padding:12px 8px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--rule)}
+.placar thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);font-weight:400;border-bottom:1px solid var(--ink);white-space:nowrap}
+.placar tbody th{font-weight:400}
+.placar .num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.placar thead th.num{text-align:right}
+.placar tr.own td,.placar tr.own th{background:var(--paper-2)}
+.placar .sub{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.06em;margin-top:2px}
+.placar .plink{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule-2)}
+.placar .plink:hover{text-decoration-color:var(--ink)}
+.placar .sub a{color:inherit;text-decoration:none;margin-right:3px}
+.placar .sub a:hover{color:var(--ink)}
+.placar .sub .ico{width:12px;height:12px;vertical-align:-2px}
+.bar{height:3px;background:var(--rule);margin-top:7px;min-width:96px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);width:var(--w,0%);animation:grow 1.1s var(--ease) both;animation-delay:.3s}
+.spark{width:110px;height:26px;display:block}
+.spark polyline{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s var(--ease) forwards;animation-delay:.5s}
+.best{white-space:nowrap}
+.best a{display:inline-block;max-width:150px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule-2)}
+.best .m{font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-left:6px}
+.dash{color:var(--ink-3)}
+
+/* feed */
+.feed-tools{display:grid;gap:12px;margin-bottom:18px}
+.fgroups{display:flex;flex-wrap:wrap;gap:10px 26px}
+.fg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fg-l{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-right:2px}
+.chip.f{cursor:pointer}
+.chip.f:hover{border-color:var(--ink)}
+.chip.f[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.frow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0}
+.search{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;color:var(--ink-2)}
+.search input{flex:1;font-family:var(--body);font-size:16px;background:transparent;border:0;border-bottom:1px solid transparent;color:var(--ink);padding:6px 0;outline:none;min-width:0}
+.search input:focus{border-bottom-color:var(--accent)}
+.search input::placeholder{color:var(--ink-3);font-style:italic}
+.tbtn{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:transparent;border:1px solid var(--rule-2);color:var(--ink);padding:5px 10px;cursor:pointer;border-radius:2px;white-space:nowrap}
+.tbtn:hover{border-color:var(--ink)}
+.count{font-family:var(--mono);font-size:11px;color:var(--ink-2);letter-spacing:.06em;margin-left:auto;white-space:nowrap}
+.feed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;grid-auto-flow:dense}
+.card{position:relative;border:1px solid var(--rule);border-top:3px solid var(--c);padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;background:var(--paper);transition:border-color .25s var(--ease)}
+.card:hover{border-color:var(--ink-3);border-top-color:var(--c)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card.destaque{grid-column:span 2;padding:22px 26px 18px;background:var(--paper-2)}
+.tag-best{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:8px}
+.tag-best::after{content:"";flex:1;border-top:1px solid var(--rule-2)}
+.card-h{display:flex;align-items:center;gap:10px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--c);color:var(--on-color);display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;flex:none}
+.card-who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-who b{font-weight:400;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-ch{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-2);display:flex;align-items:center;gap:6px;text-transform:uppercase}
+.card-ch .ico{width:13px;height:13px}
+.when{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-2);white-space:nowrap;align-self:flex-start}
+.card-t{font-size:19px;line-height:1.3;margin-top:2px;text-wrap:pretty}
+.card.destaque .card-t{font-size:clamp(24px,2.4vw,30px);font-family:var(--display);line-height:1.12;letter-spacing:-.005em}
+.card-g{font-style:italic;color:var(--ink-2);font-size:15.5px;line-height:1.4}
+.card.destaque .card-g{font-size:18px}
+.card-m{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.card-m span{display:inline-flex;align-items:center;gap:5px}
+.card-m .ico{width:13px;height:13px}
+.card-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--rule)}
+.card-f .more{margin-left:auto}
+.vs{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:2px;background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green-ink);white-space:nowrap}
+.vs.down{background:color-mix(in srgb,var(--ink-3) 14%,transparent);color:var(--ink-2)}
+.card.nc{border-style:dashed;border-top-style:solid;color:var(--ink-2)}
+.card.nc .nc-t{font-style:italic;font-size:17px}
+.card.nc .nc-r{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+
+/* youtube */
+.yts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.yt{display:grid;gap:10px;align-content:start}
+.thumb{position:relative;display:block;aspect-ratio:16/9;border:1px solid var(--rule);background:var(--paper-2);overflow:hidden}
+.thumb-fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-3)}
+.thumb-fb .ico{width:44px;height:44px;stroke-width:1.2}
+.thumb img{position:relative;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88) contrast(1.02);mix-blend-mode:var(--img-blend)}
+.dur{position:absolute;right:8px;bottom:8px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10.5px;padding:2px 6px;letter-spacing:.04em}
+.pico{position:absolute;left:8px;top:8px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:3px 7px}
+.yt-h{display:flex;align-items:center;gap:8px;font-size:14px}
+.yt-h .chip{margin-left:auto}
+.yt h3{font-size:18px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
+.yt-m{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-2);align-items:center}
+.yt-m span{display:inline-flex;align-items:center;gap:5px}
+.yt-m .ico{width:13px;height:13px}
+.yt-m .more{margin-left:auto}
+
+/* site */
+.diffs{display:grid;gap:16px}
+.diff{border:1px solid var(--rule);border-top:3px solid var(--c);padding:16px 20px 14px}
+.diff-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-size:15px}
+.diff-h .when{margin-left:auto}
+.diff-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.diff-cols>div+div{border-left:1px solid var(--rule);padding-left:24px}
+.diff-cols p{font-family:var(--mono);font-size:14px;line-height:1.55;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+.diff-f{display:flex;justify-content:flex-end;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+
+/* ads */
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.ad{border:1px solid var(--rule);border-top:3px solid var(--c);padding:16px 20px 14px;display:grid;gap:12px;align-content:start}
+.ad-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
+.ad-t{font-size:17.5px;line-height:1.4;font-style:italic;text-wrap:pretty}
+.ad-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:10px;border-top:1px solid var(--rule)}
+.ad-f .more{margin-left:auto}
+
+/* padrões */
+.padroes{list-style:none;max-width:58rem}
+.padroes li{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.45}
+.padroes li:first-child{padding-top:0}
+.sqs{display:inline-flex;gap:3px;position:relative;top:1px}
+.sqs i{width:9px;height:9px;display:block;background:var(--c)}
+
+/* oportunidades */
+.opps{list-style:none}
+.opp{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;padding:24px 0;border-bottom:1px solid var(--rule)}
+.opp:first-child{padding-top:6px}
+.opp-n{font-family:var(--display);font-size:124px;line-height:.78;color:transparent;-webkit-text-stroke:1.5px var(--ink-3);letter-spacing:-.05em;margin-left:-30px;user-select:none;font-feature-settings:"lnum"}
+@supports not (-webkit-text-stroke:1px #000){.opp-n{color:var(--ink-3)}}
+.opp-a{font-size:22px;line-height:1.35;margin-bottom:12px;max-width:40rem;text-wrap:pretty}
+.opp-m{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-2);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opp-m a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule-2)}
+.opp-m b{font-weight:400}
+.esf-baixo{color:var(--green-ink)}.esf-medio{color:var(--amber-ink)}.esf-alto{color:var(--red-ink)}
+
+/* menções */
+.mentions{list-style:none}
+.mention{display:grid;grid-template-columns:auto auto 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
+.mention:first-child{padding-top:0}
+.sent{width:10px;height:10px;border-radius:50%;background:var(--ink-3);display:block}
+.sent.neg{background:var(--red)}.sent.pos{background:var(--green)}.sent.neu{background:var(--amber)}
+.mention .src{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-2);text-transform:uppercase}
+.mention .m-t{min-width:0}
+.mention .m-t a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule-2);font-size:17px}
+.mention .m-t .who{margin-left:8px;font-size:13px;color:var(--ink-2)}
+
+/* log */
+.log-wrap{overflow-x:auto}
+.log{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;min-width:620px}
+.log th,.log td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+.log thead th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--ink-2);border-bottom:1px solid var(--ink)}
+.log tbody th{font-weight:400}
+.st{display:inline-flex;align-items:center;gap:7px}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.st.parcial::before{background:var(--amber)}
+.st.falhou::before{background:var(--red)}
+.log td.motivo{color:var(--ink-2)}
+
+/* colofão */
+.colofao{margin-top:84px;padding-bottom:64px}
+.colofao p{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-2);margin-top:12px;line-height:1.7}
+.colofao p+p{margin-top:2px;color:var(--ink-3)}
+.fatal{margin:40px 0;border:1px solid var(--red);border-left:4px solid var(--red);padding:18px 22px;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre-wrap;color:var(--ink)}
+.fatal b{display:block;font-family:var(--display);font-size:24px;margin-bottom:8px;color:var(--red-ink);font-weight:400}
+
+/* ——— motion ——— */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0)}70%{transform:translate(-50%,-50%) scale(1.25)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes grow{from{width:0}}
+.reveal{animation:rise .7s var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .spark polyline{stroke-dashoffset:0}
+}
+
+/* ——— responsive ——— */
+@media (max-width:1180px){
+  .feed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dia-grid{grid-template-columns:minmax(0,1fr) 260px}
+}
+@media (max-width:960px){
+  .page{grid-template-columns:1fr;padding:0 18px;column-gap:0}
+  .side{position:sticky;top:0;height:auto;padding:0;background:var(--paper);z-index:60;border-bottom:1px solid var(--rule);margin:0 -18px;min-width:0;max-width:calc(100% + 36px)}
+  .side-in{flex-direction:row;align-items:center;gap:6px;padding:8px 18px;overflow-x:auto;scrollbar-width:none;width:100%}
+  .side nav{min-width:0;flex:1;overflow-x:auto;scrollbar-width:none}
+  .side nav::-webkit-scrollbar{display:none}
+  .side-in::-webkit-scrollbar{display:none}
+  .side-brand{margin:0 10px 0 0;font-size:16px}
+  .side-brand small{display:none}
+  .side nav{margin:0}
+  .side ol{display:flex;border:0;gap:0}
+  .side li a{white-space:nowrap;padding:8px 8px}
+  .side li a[aria-current]::before{left:8px;right:8px;top:auto;bottom:0;width:auto;height:2px}
+  .side-tools{margin:0 0 0 auto;grid-auto-flow:column;align-items:center;gap:8px;padding-left:8px}
+  .keys{display:none}
+  .mast-body{grid-template-columns:1fr;gap:18px;padding:26px 0 30px}
+  .mast-text{padding-bottom:0}
+  .stamp{position:static;justify-self:start;transform:rotate(-4deg);margin:6px 0 4px 8px;font-size:20px}
+  .dia-grid{grid-template-columns:1fr;gap:26px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .feed-grid{grid-template-columns:1fr}
+  .card.destaque{grid-column:auto;padding:18px 20px 16px}
+  .alert-cols,.diff-cols{grid-template-columns:1fr}
+  .diff-cols>div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
+  .opp{grid-template-columns:78px 1fr;gap:10px}
+  .opp-n{font-size:72px;margin-left:-4px;line-height:.9}
+  .opp-a{font-size:19px}
+  .mention{grid-template-columns:auto auto 1fr;gap:10px}
+  .mention .chip{grid-column:2/-1;justify-self:start}
+  .padroes li{grid-template-columns:auto 1fr;gap:12px}
+  .padroes li .chip{grid-column:2;justify-self:start}
+  .sec{margin-top:56px}
+  .tldr li{font-size:17px;grid-template-columns:36px 1fr}
+}
+@media (max-width:480px){
+  .mast-top{font-size:10px;letter-spacing:.1em;flex-direction:column;gap:3px}
+  .kpi-v{font-size:26px}
+}
+
+/* ——— print ——— */
+@media print{
+  .side,.grain,.progress,.skip,.feed-tools,.ibtn{display:none!important}
+  .page{grid-template-columns:1fr;max-width:none;padding:0}
+  .card,.alert,.diff,.ad,.yt,.opp{break-inside:avoid}
+  .card[hidden]{display:flex!important}
+  .card.destaque{grid-column:auto}
+  .reveal,.dot,.bar i,.spark polyline{animation:none!important;opacity:1;stroke-dashoffset:0}
+  body{background:#fff;color:#000}
+  .stamp{mix-blend-mode:normal}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 3.2 2.4 5.2 5.5 5.5"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.2v.3M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 4l14 16M19 4L5 20"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></symbol>
+  <symbol id="i-blog" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-ads" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4 4 0 0 1 12 7.6 4 4 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 20z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 13v7h16v-7M12 3v12M8 7l4-4 4 4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="page">
+  <aside class="side" id="side" aria-label="Índice e controles">
+    <div class="side-in">
+      <div class="side-brand">Radar<small id="side-sub">DOSSIÊ DIÁRIO</small></div>
+      <nav aria-label="Seções"><ol id="toc"></ol></nav>
+      <div class="side-tools">
+        <button id="theme" class="ibtn" type="button" aria-label="Alternar tema claro/escuro"><svg class="ico i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <div class="keys" aria-label="Atalhos de teclado"><kbd>/</kbd> buscar · <kbd>t</kbd> tema<br><kbd>j</kbd> <kbd>k</kbd> navegar posts</div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header class="masthead reveal" id="masthead" style="--i:0"></header>
+    <section class="dia reveal" id="dia" aria-label="O dia em 24 horas" style="--i:1"></section>
+    <div id="sections"></div>
+    <footer class="colofao" id="colofao"></footer>
+  </main>
+</div>
+
+<script id="radar-data" type="application/json">
+{
+ "meta": {
+  "marca": {
+   "nome": "THE BUSINESS OF SPORTS",
+   "slug": "tbos",
+   "cor": "#D64B2A"
+  },
+  "concorrentes": [
+   {
+    "slug": "mkt-esportivo",
+    "nome": "MKT Esportivo",
+    "cor": "#1F5FBF",
+    "prioridade": "alta"
+   },
+   {
+    "slug": "433",
+    "nome": "433",
+    "cor": "#C2185B",
+    "prioridade": "alta"
+   },
+   {
+    "slug": "players",
+    "nome": "Players",
+    "cor": "#0F7B6C",
+    "prioridade": "alta"
+   }
+  ],
+  "edicao": 1,
+  "nav": {
+   "ontem": null,
+   "indice": "index.html",
+   "amanha": null
+  },
+  "objetivos": [
+   "conteudo",
+   "lancamentos",
+   "benchmark"
+  ],
+  "baseline_data": "2026-08-19",
+  "fontes": 8,
+  "fuso": "America/Sao_Paulo",
+  "formula": "leitura de narrativa; métricas só onde a fonte pública expõe (433). eng_rate = (likes+comentários)/seguidores",
+  "janela_label": null,
+  "baseline_hoje": true,
+  "ocultar_secoes_vazias": true
+ },
+ "data": "2026-08-19",
+ "gerado_em": "2026-08-19T20:45:00-03:00",
+ "janela": {
+  "de": "2026-08-05T00:00:00-03:00",
+  "ate": "2026-08-19T20:45:00-03:00"
+ },
+ "parcial": false,
+ "lead": "Os três contam histórias diferentes sobre a mesma virada — o esporte lido como cultura, não como resultado — e a sua conta está em silêncio há 47 dias.",
+ "kpis": {
+  "delta_eng_7d": null
+ },
+ "perfis": [
+  {
+   "slug": "433",
+   "canal": "instagram",
+   "handle": "433",
+   "url": "https://www.instagram.com/433/",
+   "seguidores": 79700000,
+   "estimado": false,
+   "vs_data": null,
+   "delta_dia": null,
+   "delta_7d_pct": null,
+   "posts_periodo": 12,
+   "eng_medio": 0.0043,
+   "serie_14d": null,
+   "coletado": true,
+   "metodo": "publico",
+   "erro": null
+  },
+  {
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "handle": "mktesportivo",
+   "url": "https://www.instagram.com/mktesportivo/",
+   "seguidores": 136000,
+   "estimado": false,
+   "vs_data": null,
+   "delta_dia": null,
+   "delta_7d_pct": null,
+   "posts_periodo": 10,
+   "eng_medio": null,
+   "serie_14d": null,
+   "coletado": true,
+   "metodo": "publico",
+   "erro": null
+  },
+  {
+   "slug": "players",
+   "canal": "instagram",
+   "handle": "players",
+   "url": "https://www.instagram.com/players/",
+   "seguidores": 71300,
+   "estimado": false,
+   "vs_data": null,
+   "delta_dia": null,
+   "delta_7d_pct": null,
+   "posts_periodo": 9,
+   "eng_medio": null,
+   "serie_14d": null,
+   "coletado": true,
+   "metodo": "publico",
+   "erro": null
+  },
+  {
+   "slug": "tbos",
+   "canal": "instagram",
+   "handle": "thebusiness.ofsports",
+   "url": "https://www.instagram.com/thebusiness.ofsports/",
+   "seguidores": 1994,
+   "estimado": false,
+   "vs_data": null,
+   "delta_dia": null,
+   "delta_7d_pct": null,
+   "posts_periodo": 0,
+   "eng_medio": null,
+   "serie_14d": null,
+   "coletado": true,
+   "metodo": "publico",
+   "erro": null
+  }
+ ],
+ "posts": [
+  {
+   "id": "ig_DcOmlrsgvT1",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOmlrsgvT1/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Lautaro Martínez vira alvo número 1 do Barcelona depois que Álvarez travou",
+   "gancho": "BREAKING em caixa alta, crédito ao jornalista da fonte",
+   "cta": null,
+   "metricas": {
+    "likes": 579000,
+    "comentarios": 4098,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.007316,
+   "vs_mediana_14d": 2.03,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcO0DjUqfTs",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcO0DjUqfTs/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Cancelo já fardado com a 2 mas sem poder ser apresentado: papelada não saiu a tempo",
+   "gancho": "O constrangimento como conteúdo",
+   "cta": null,
+   "metricas": {
+    "likes": 385000,
+    "comentarios": 877,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.004842,
+   "vs_mediana_14d": 1.35,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOow2ti6VN",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcOow2ti6VN/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Camp Nou cantando RODRI PEDRI em loop",
+   "gancho": "A legenda é literalmente o canto repetido seis vezes",
+   "cta": null,
+   "metricas": {
+    "likes": 298000,
+    "comentarios": 572,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.003746,
+   "vs_mediana_14d": 1.05,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOsfKegkkU",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOsfKegkkU/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Tottenham trabalha em dobradinha por Marmoush e Savinho",
+   "gancho": "BREAKING + números de pedida (£ 85M)",
+   "cta": null,
+   "metricas": {
+    "likes": 272000,
+    "comentarios": 1163,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.003427,
+   "vs_mediana_14d": 0.95,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOv0e9C64c",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcOv0e9C64c/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "A arquibancada canta o nome do Rodri",
+   "gancho": "Som do estádio como protagonista, sem narração",
+   "cta": null,
+   "metricas": {
+    "likes": 236000,
+    "comentarios": 647,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.002969,
+   "vs_mediana_14d": 0.83,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOygP9gvDT",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOygP9gvDT/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Rodri é um homem muito feliz",
+   "gancho": "Quatro palavras e um rosto",
+   "cta": null,
+   "metricas": {
+    "likes": 253000,
+    "comentarios": 459,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.00318,
+   "vs_mediana_14d": 0.89,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcO_i1nEfny",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcO_i1nEfny/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Barcelona leva o Joan Gamper pela 48ª vez; garoto de 18 anos marca contra o clube de infância",
+   "gancho": "Placar vira narrativa de formação",
+   "cta": null,
+   "metricas": {
+    "likes": 182000,
+    "comentarios": 693,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.002292,
+   "vs_mediana_14d": 0.64,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcO4-CBRuK9",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcO4-CBRuK9/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Raphinha capitão",
+   "gancho": "Duas palavras e a braçadeira",
+   "cta": null,
+   "metricas": {
+    "likes": 105000,
+    "comentarios": 511,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.001324,
+   "vs_mediana_14d": 0.37,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcPCP_KxE9P",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcPCP_KxE9P/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Espírito de equipe do time do Flick lido pelas caras dos jogadores",
+   "gancho": "Convida a olhar o rosto, não o lance",
+   "cta": null,
+   "metricas": {
+    "likes": 17000,
+    "comentarios": 122,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.000215,
+   "vs_mediana_14d": 0.06,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcG0bCPAoLz",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcG0bCPAoLz/",
+   "publicado_em": "2026-08-16",
+   "hora_desconhecida": true,
+   "tema": "Cristiano diz à Vogue que este é provavelmente seu último ano no futebol",
+   "gancho": "A própria conta reage: NÃO ESTOU PRONTO PRA ISSO",
+   "cta": null,
+   "metricas": {
+    "likes": 2000000,
+    "comentarios": 12000,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.025245,
+   "vs_mediana_14d": 7.02,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db_fvuFRtyT",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/Db_fvuFRtyT/",
+   "publicado_em": "2026-08-13",
+   "hora_desconhecida": true,
+   "tema": "Cristiano recém-casado e de visual novo antes da temporada",
+   "gancho": "Vida pessoal do atleta como matéria esportiva",
+   "cta": null,
+   "metricas": {
+    "likes": 2000000,
+    "comentarios": 9176,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.025209,
+   "vs_mediana_14d": 7.02,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db8fN7aAnjh",
+   "slug": "433",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/Db8fN7aAnjh/",
+   "publicado_em": "2026-08-12",
+   "hora_desconhecida": true,
+   "tema": "O mundo do futebol manda força para Messi",
+   "gancho": "Uma frase, sem contexto: o público preenche",
+   "cta": null,
+   "metricas": {
+    "likes": 2000000,
+    "comentarios": 2485,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": 0.025125,
+   "vs_mediana_14d": 7.02,
+   "mediana_fraca": false,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOoOk3jmKP",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOoOk3jmKP/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Premier League volta com nove clubes sob novos técnicos e a era pós-Guardiola no City",
+   "gancho": "Serviço editorial em carrossel, não hard news",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcLnemPMUld",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcLnemPMUld/",
+   "publicado_em": "2026-08-18",
+   "hora_desconhecida": true,
+   "tema": "Awake NY e Jordan Brand na terceira colab, celebrando 35 anos do Air Jordan 6",
+   "gancho": "Memória do fundador na cultura de bootleg de Nova York vira o produto",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcGv7SmDAMP",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcGv7SmDAMP/",
+   "publicado_em": "2026-08-16",
+   "hora_desconhecida": true,
+   "tema": "THE WEEKLY DOWNLOAD: recorde de Makhachev, cinturões de Claressa Shields, primeiro título da WLL",
+   "gancho": "Série semanal fixa que costura esportes fora do futebol",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcBfejNupQy",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcBfejNupQy/",
+   "publicado_em": "2026-08-14",
+   "hora_desconhecida": true,
+   "tema": "Teaser de filme próprio assinado como A JP MILALLEF FILM",
+   "gancho": "Crédito de direção no lugar do crédito de marca",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db_Akm-qCAk",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/Db_Akm-qCAk/",
+   "publicado_em": "2026-08-13",
+   "hora_desconhecida": true,
+   "tema": "Scugnizzo: The Agony and The Ecstasy — curta dirigido, em breve",
+   "gancho": "Anúncio de filme, não de edição",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db8byk8MNkP",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/Db8byk8MNkP/",
+   "publicado_em": "2026-08-12",
+   "hora_desconhecida": true,
+   "tema": "Segundo teaser do mesmo curta Scugnizzo em 24h",
+   "gancho": "Repetição deliberada para instalar o título",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db8RaKpDBX2",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/Db8RaKpDBX2/",
+   "publicado_em": "2026-08-12",
+   "hora_desconhecida": true,
+   "tema": "USTA fatura US$ 623,8 mi e acumula caixa recorde enquanto um dia de US Open passa de US$ 600",
+   "gancho": "Põe a receita da entidade ao lado do preço do sanduíche",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_Db6DSeiDOdn",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/Db6DSeiDOdn/",
+   "publicado_em": "2026-08-11",
+   "hora_desconhecida": true,
+   "tema": "O esporte é romântico: a era do estatístico pós-Moneyball está acabando e o romance volta pelo entretenimento",
+   "gancho": "Tese de cultura, ancorada em Heated Rivalry",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DbzDn2sDGkc",
+   "slug": "players",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DbzDn2sDGkc/",
+   "publicado_em": "2026-08-08",
+   "hora_desconhecida": true,
+   "tema": "Bola da Mão de Deus vai a leilão podendo passar de US$ 10 mi, 4× o valor de 2022",
+   "gancho": "Memorabilia tratada como classe de ativo",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcO9zlBGyCh",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "estatico",
+   "url": "https://www.instagram.com/p/DcO9zlBGyCh/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Transmissões da NBA movimentaram US$ 2,11 bi em publicidade, alta de 38%",
+   "gancho": "Número grande no card, explicação na legenda",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcO3KP8DKx4",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "estatico",
+   "url": "https://www.instagram.com/p/DcO3KP8DKx4/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "LiveModeTV estreia em Portugal com Champions e Premier League de graça no YouTube",
+   "gancho": "Primeiro canal da LiveMode fora do Brasil",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOu3zDMsC4",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcOu3zDMsC4/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Como a NFL escolhe quais franquias ativa no Brasil: popularidade, produto, base e Game Pass",
+   "gancho": "Abre a metodologia da liga",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcObKlgnxUF",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcObKlgnxUF/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Guaraná Antarctica constrói território próprio em games com a Liga Guaraná",
+   "gancho": "Entrevista exclusiva com o diretor de marketing",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOPrxmiIIr",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOPrxmiIIr/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "TikTok amplia atuação no basquete com NBA e WNBA mirando creators",
+   "gancho": "Plataforma virando co-produtora de liga",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcOK29snMNw",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "carrossel",
+   "url": "https://www.instagram.com/p/DcOK29snMNw/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "GM da NFL no Brasil diz que o país deve virar o maior mercado internacional da liga",
+   "gancho": "Post em colaboração com conta vertical (@playcallbrasil)",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcMahCisS_b",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "estatico",
+   "url": "https://www.instagram.com/p/DcMahCisS_b/",
+   "publicado_em": "2026-08-18",
+   "hora_desconhecida": true,
+   "tema": "Quarta temporada de Ted Lasso bate recorde de estreia na Apple TV com 296,6 mi de minutos",
+   "gancho": "Esporte como IP de entretenimento, medido em minutos",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcMWDqZMOQi",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcMWDqZMOQi/",
+   "publicado_em": "2026-08-18",
+   "hora_desconhecida": true,
+   "tema": "Reviravolta de renovação: clube anuncia saída, torcida pressiona, atleta renova por menos",
+   "gancho": "Narra a novela sem citar nomes no texto",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcM514JhFb3",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "reel",
+   "url": "https://www.instagram.com/p/DcM514JhFb3/",
+   "publicado_em": "2026-08-16",
+   "hora_desconhecida": true,
+   "tema": "Vale a pena investir numa Copa? AB InBev cresce 5,6% de receita no 2º trimestre",
+   "gancho": "Pergunta direta como gancho de ROI",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "publico"
+  },
+  {
+   "id": "ig_DcBYE0IsZ48",
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "formato": "estatico",
+   "url": "https://www.instagram.com/p/DcBYE0IsZ48/",
+   "publicado_em": "2026-08-14",
+   "hora_desconhecida": true,
+   "tema": "Barclays WSL ganha Fantasy oficial nas duas divisões do futebol feminino inglês",
+   "gancho": "Produto de engajamento como notícia",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "verde",
+   "fonte": "publico"
+  },
+  {
+   "id": "site_portsfandomishorny",
+   "slug": "players",
+   "canal": "site",
+   "formato": "artigo",
+   "url": "https://players.co/2026/08/11/the-new-face-of-sports-fandom-is-horny/",
+   "publicado_em": "2026-08-11",
+   "hora_desconhecida": true,
+   "tema": "Ensaio: a nova cara do fã de esporte passa pelo desejo e pela ficção romântica",
+   "gancho": "Mesma tese do post de 11/08, desenvolvida em texto longo",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "rss"
+  },
+  {
+   "id": "site_rizacoesmunicipais",
+   "slug": "mkt-esportivo",
+   "canal": "site",
+   "formato": "artigo",
+   "url": "https://www.mktesportivo.com/2026/08/operacao-investiga-r-50-bilhoes-movimentados-por-37-bets-com-autorizacoes-municipais/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "Operação investiga R$ 50 bi movimentados por 37 bets com autorização municipal",
+   "gancho": "Risco regulatório no maior anunciante do esporte brasileiro",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "vermelho",
+   "fonte": "rss"
+  },
+  {
+   "id": "site_rbowlinternacional",
+   "slug": "mkt-esportivo",
+   "canal": "site",
+   "formato": "artigo",
+   "url": "https://www.mktesportivo.com/2026/08/nfl-projeta-equipe-fora-dos-estados-unidos-e-super-bowl-internacional/",
+   "publicado_em": "2026-08-19",
+   "hora_desconhecida": true,
+   "tema": "NFL projeta equipe sediada fora dos EUA e Super Bowl internacional",
+   "gancho": "Reforça a aposta da liga no Brasil no mesmo dia",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "rss"
+  },
+  {
+   "id": "site_lhoescomtorcedores",
+   "slug": "mkt-esportivo",
+   "canal": "site",
+   "formato": "artigo",
+   "url": "https://www.mktesportivo.com/2026/08/clubes-da-laliga-projetam-receita-de-e-380-milhoes-com-torcedores/",
+   "publicado_em": "2026-08-14",
+   "hora_desconhecida": true,
+   "tema": "Clubes da LaLiga projetam € 380 mi de receita vinda de torcedores",
+   "gancho": "Monetização direta de fã, mesmo tema do post da Players sobre US Open",
+   "cta": null,
+   "metricas": {
+    "likes": null,
+    "comentarios": null,
+    "views": null,
+    "shares": null
+   },
+   "eng_rate": null,
+   "vs_mediana_14d": null,
+   "mediana_fraca": true,
+   "atualizacao": false,
+   "impacto": "amarelo",
+   "fonte": "rss"
+  }
+ ],
+ "youtube": [],
+ "site": [],
+ "anuncios": [],
+ "mencoes": [],
+ "padroes": [
+  {
+   "texto": "A Copa de 2026 é o campo gravitacional dos três: a Players já publicou história tática, comida, estádios e “90 minutos e uma vida”; a MKT mede ROI de Copa pela AB InBev e leva Champions a Portugal. Ninguém está tratando a Copa como pauta de marca.",
+   "slugs": [
+    "players",
+    "mkt-esportivo"
+   ],
+   "tipo": "tema"
+  },
+  {
+   "texto": "Esporte como IP de entretenimento aparece em três roupagens no mesmo período: recorde do Ted Lasso na Apple TV (MKT), tese do romance pós-Moneyball (Players) e o curta próprio Scugnizzo (Players). É a mesma virada, contada por ângulos diferentes.",
+   "slugs": [
+    "mkt-esportivo",
+    "players"
+   ],
+   "tipo": "tema"
+  },
+  {
+   "texto": "Tensão de acesso: a Players põe a receita recorde da USTA ao lado do US Open a US$ 600 por dia, e a LaLiga projeta € 380 mi vindos de torcedor; a 433 vende o oposto — acesso emocional grátis e ilimitado. Os dois extremos do mesmo problema.",
+   "slugs": [
+    "players",
+    "433",
+    "mkt-esportivo"
+   ],
+   "tipo": "tema"
+  },
+  {
+   "texto": "Formato: a 433 posta 9 vezes num dia com legenda de até quatro palavras em caixa alta unicode; a MKT posta 6 vezes com card de manchete e legenda longa explicativa; a Players posta 1 por dia com texto de revista. Três apostas opostas sobre o que segura atenção.",
+   "slugs": [
+    "433",
+    "mkt-esportivo",
+    "players"
+   ],
+   "tipo": "formato"
+  },
+  {
+   "texto": "Ninguém ocupa o território do atleta como autor. A 433 trata o atleta como ícone, a Players como sujeito de moda, a MKT como ativo comercial — nenhuma como criador. É exatamente a tese “athletes are the new creatives”.",
+   "slugs": [
+    "433",
+    "players",
+    "mkt-esportivo"
+   ],
+   "tipo": "tema"
+  },
+  {
+   "texto": "A MKT está diluindo a marca editorial: de 60 artigos dos últimos 5 dias, 11 são “Onde Assistir” (SEO) e 5 são “Cupom de Desconto” (afiliado) — mais de um quarto do volume não é jornalismo de negócio.",
+   "slugs": [
+    "mkt-esportivo"
+   ],
+   "tipo": "formato"
+  }
+ ],
+ "oportunidades": [
+  {
+   "n": 1,
+   "acao": "Responder publicamente à tese do romance pós-Moneyball da Players com o seu recorte: se a era do estatístico acabou, quem escreve a próxima história é o atleta — não o clube nem a marca. É o argumento de “athletes are the new creatives” com um gancho já validado por eles.",
+   "baseado_em": "https://www.instagram.com/p/Db6DSeiDOdn/",
+   "esforco": "baixo"
+  },
+  {
+   "n": 2,
+   "acao": "Fazer o caso Guaraná Antarctica × Liga Guaraná pelo ângulo que a MKT não fez: eles publicaram a entrevista com o diretor de marketing como notícia de patrocínio; a leitura que falta é por que território próprio constrói mais valor de marca do que patrocínio comprado.",
+   "baseado_em": "https://www.instagram.com/p/DcObKlgnxUF/",
+   "esforco": "medio"
+  },
+  {
+   "n": 3,
+   "acao": "Ocupar NFL no Brasil antes que vire commodity: a MKT publicou três vezes no mesmo dia (metodologia de escolha de franquia, projeção de equipe fora dos EUA, GM dizendo que o Brasil vira o maior mercado). Todos os ângulos são B2B; nenhum trata de que marcas brasileiras vão ser construídas nessa janela.",
+   "baseado_em": "https://www.mktesportivo.com/2026/08/nfl-projeta-equipe-fora-dos-estados-unidos-e-super-bowl-internacional/",
+   "esforco": "medio"
+  }
+ ],
+ "alertas": [
+  {
+   "nivel": "vermelho",
+   "slug": "tbos",
+   "titulo": "Sua conta está parada há 47 dias",
+   "porque": "O último post da @thebusiness.ofsports é de 3 de julho. No mesmo período a 433 publicou 12 vezes, a MKT 10 e a Players 9 — e as três avançaram sobre temas que são do seu território (atleta, cultura, marca).",
+   "acao": "Escolher uma das três oportunidades abaixo e publicar esta semana. A de menor esforço é a resposta à tese da Players.",
+   "url": "https://www.instagram.com/thebusiness.ofsports/"
+  },
+  {
+   "nivel": "vermelho",
+   "slug": "players",
+   "titulo": "A Players está virando estúdio, não só revista",
+   "porque": "Dois teasers em 24h do curta Scugnizzo: The Agony and The Ecstasy, com crédito de direção no lugar do crédito de marca, mais um segundo teaser assinado como A JP MILALLEF FILM. Revista que produz filme próprio muda de categoria — e passa a competir por outro tipo de parceria.",
+   "acao": "Acompanhar o lançamento e mapear quem financia. Se houver marca por trás, é o modelo que você descreve na bio acontecendo na prática.",
+   "url": "https://www.instagram.com/p/Db_Akm-qCAk/"
+  },
+  {
+   "nivel": "amarelo",
+   "slug": "players",
+   "titulo": "Edição 3 — Power to Fandom — já está à venda",
+   "porque": "Anunciada na bio do Instagram deles. O tema da edição (poder do fã) é o mesmo que atravessa os posts sobre USTA, US Open e romance esportivo — a revista e o Instagram estão sincronizados numa tese só.",
+   "acao": "Ler o índice da edição antes de definir sua próxima pauta, pra não repetir o recorte deles.",
+   "url": "https://players.co/"
+  },
+  {
+   "nivel": "amarelo",
+   "slug": "mkt-esportivo",
+   "titulo": "Regulação de apostas pode mexer com o maior anunciante do esporte brasileiro",
+   "porque": "Operação investiga R$ 50 bilhões movimentados por 37 bets com autorização municipal. Aposta é hoje a principal fonte de patrocínio do futebol brasileiro; um aperto muda o mapa de quem patrocina o quê.",
+   "acao": "Vale acompanhar como pauta de fundo — se o dinheiro de bet encolher, abre espaço pra marcas de consumo voltarem ao esporte.",
+   "url": "https://www.mktesportivo.com/2026/08/operacao-investiga-r-50-bilhoes-movimentados-por-37-bets-com-autorizacoes-municipais/"
+  }
+ ],
+ "tldr": [
+  "A Players deixou de ser só revista: dois teasers em 24h de um curta próprio, assinado como filme de diretor e não como conteúdo de marca.",
+  "A tese da Players em 11/08 — o esporte é romântico, a era do estatístico acabou — é a coisa mais próxima do seu território que apareceu na janela, e está sem resposta.",
+  "A MKT bateu três vezes em NFL no Brasil no mesmo dia, todas por ângulo B2B; ninguém leu o movimento pelo lado de construção de marca.",
+  "A 433 postou 9 vezes só hoje com legendas de até quatro palavras — o oposto exato da aposta editorial da Players, que postou uma vez.",
+  "Sua conta está parada há 47 dias enquanto os três publicaram 31 vezes na janela."
+ ],
+ "resumo_semana": null,
+ "log": [
+  {
+   "slug": "433",
+   "canal": "instagram",
+   "status": "ok",
+   "metodo": "publico",
+   "motivo": "12 posts com curtidas e comentários visíveis na meta pública; sem hora, só data"
+  },
+  {
+   "slug": "433",
+   "canal": "site",
+   "status": "ok",
+   "metodo": "snapshot",
+   "motivo": "433football.com capturado; sem RSS — diff começa amanhã"
+  },
+  {
+   "slug": "mkt-esportivo",
+   "canal": "instagram",
+   "status": "parcial",
+   "metodo": "publico",
+   "motivo": "10 posts com legenda; curtidas e comentários não expostos sem login"
+  },
+  {
+   "slug": "mkt-esportivo",
+   "canal": "site",
+   "status": "ok",
+   "metodo": "rss",
+   "motivo": "60 artigos em 6 páginas do feed, cobrindo 14 a 19 de agosto"
+  },
+  {
+   "slug": "players",
+   "canal": "instagram",
+   "status": "parcial",
+   "metodo": "publico",
+   "motivo": "9 posts com legenda; 1 sem legenda (DcBfejNupQy); métricas não expostas sem login"
+  },
+  {
+   "slug": "players",
+   "canal": "site",
+   "status": "ok",
+   "metodo": "rss",
+   "motivo": "10 artigos; publica a cada 1–2 semanas"
+  },
+  {
+   "slug": "tbos",
+   "canal": "instagram",
+   "status": "ok",
+   "metodo": "publico",
+   "motivo": "nenhum post na janela — último em 03/07/2026"
+  },
+  {
+   "slug": "tbos",
+   "canal": "site",
+   "status": "falhou",
+   "metodo": "nenhum",
+   "motivo": "marca sem site cadastrado"
+  }
+ ]
+}
+</script>
+
+<script>
+(function(){
+'use strict';
+var doc=document;
+function $(s,c){return (c||doc).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||doc).querySelectorAll(s))}
+var ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ESC[c]})}
+function isNum(n){return typeof n==='number'&&isFinite(n)}
+function arr(a){return Array.isArray(a)?a:[]}
+function pad(n){return (n<10?'0':'')+n}
+function fmtNum(n){if(!isNum(n))return '—';var a=Math.abs(n);if(a>=1e6)return (n/1e6).toFixed(1).replace('.',',')+'M';if(a>=1e4)return (n/1e3).toFixed(1).replace('.',',')+'k';return Math.round(n).toLocaleString('pt-BR')}
+function fmtDelta(n){if(!isNum(n))return '—';if(n===0)return '0';return (n>0?'+':'−')+fmtNum(Math.abs(n))}
+function fmtPct(x){if(!isNum(x))return '—';return (x*100).toFixed(1).replace('.',',')+'%'}
+function fmtSPct(x){if(!isNum(x))return '—';var v=x*100;return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',')+'%'}
+function fmtMult(x){if(!isNum(x))return '—';return x.toFixed(1).replace('.',',')+'×'}
+function hm(iso){var m=/T(\d\d):(\d\d)/.exec(iso||'');return m?{h:+m[1],m:+m[2]}:null}
+function ymd(iso){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(iso||'');return m?{y:+m[1],mo:+m[2],d:+m[3]}:null}
+function hhmm(iso){var t=hm(iso);return t?pad(t.h)+':'+pad(t.m):'—'}
+function absLabel(iso){var d=ymd(iso),t=hm(iso);if(!d)return '';var off=/([+-]\d\d:\d\d|Z)$/.exec(iso||'');return pad(d.d)+'/'+pad(d.mo)+'/'+d.y+(t?' '+pad(t.h)+':'+pad(t.m):'')+(off&&t?' ('+off[1]+')':'')}
+function relTime(iso,ref){var a=Date.parse(iso),b=Date.parse(ref);if(isNaN(a)||isNaN(b))return absLabel(iso)||'—';var mins=Math.round((b-a)/6e4);if(mins<1)return 'agora';if(mins<60)return 'há '+mins+' min';var h=Math.round(mins/60);if(h<48)return 'há '+h+' h';return 'há '+Math.round(h/24)+' d'}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return String(u||'')}}
+function cap(s){s=String(s==null?'':s);return s.charAt(0).toUpperCase()+s.slice(1)}
+function daysBetween(a,b){var x=Date.parse(a),y=Date.parse(b);if(isNaN(x)||isNaN(y))return null;return Math.max(0,Math.round((y-x)/864e5))}
+function ico(id,cls){return '<svg class="ico'+(cls?' '+cls:'')+'" aria-hidden="true"><use href="#i-'+id+'"/></svg>'}
+var CHI={instagram:1,tiktok:1,youtube:1,linkedin:1,x:1,site:1,blog:1,ads:1};
+function chIco(c){return ico(CHI[c]?c:'site')}
+var CH={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',linkedin:'LinkedIn',x:'X',site:'Site',blog:'Blog',ads:'Anúncios'};
+function chName(c){return CH[c]||cap(c)}
+var WD=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+var MON=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+var PAL=['#1F5FBF','#C2185B','#0F7B6C','#6A3FB5','#E07B00','#00838F','#8D6E63','#5C7C1E'];
+function plural(n,s,p){return n===1?s:(p||s+'s')}
+
+function fatal(e){
+  var m=$('#main');
+  m.innerHTML='<div class="fatal" role="alert"><b>Não foi possível ler os dados do dia</b>O bloco <code>&lt;script id="radar-data"&gt;</code> não contém JSON válido.\n\n'+esc(e&&e.message||e)+'\n\nDica: valide o JSON (sem vírgula sobrando, sem NaN, aspas duplas) e salve de novo.</div>';
+  try{initKeys()}catch(x){}
+}
+
+/* ——— dados ——— */
+var raw=$('#radar-data');var D;
+try{D=JSON.parse(raw?raw.textContent:'')}catch(e){fatal(e);return}
+if(!D||typeof D!=='object'){fatal(new Error('JSON vazio'));return}
+var M=D.meta||{};
+var marca=M.marca||{};
+var brand={slug:marca.slug||'marca',nome:marca.nome||'Minha marca',cor:marca.cor||'#D64B2A',own:true};
+var comps=arr(M.concorrentes).map(function(c,i){c=c||{};return{slug:c.slug||('c'+i),nome:c.nome||c.slug||('Concorrente '+(i+1)),cor:c.cor||PAL[i%PAL.length],prioridade:c.prioridade||'media'}});
+var ALL=[brand].concat(comps);var B={};ALL.forEach(function(b){B[b.slug]=b});
+function bof(s){return B[s]||{slug:s,nome:s||'—',cor:'#8F877A'}}
+function initials(n){return String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase()}
+var posts=arr(D.posts),perfis=arr(D.perfis),alertas=arr(D.alertas),yts=arr(D.youtube),site=arr(D.site),ads=arr(D.anuncios),menc=arr(D.mencoes),padroes=arr(D.padroes),opps=arr(D.oportunidades),tldr=arr(D.tldr),log=arr(D.log);
+posts=posts.filter(Boolean);perfis=perfis.filter(Boolean);alertas=alertas.filter(Boolean);
+var ref=D.gerado_em||new Date().toISOString();
+var dd=ymd(D.data)||ymd(ref)||{y:new Date().getFullYear(),mo:new Date().getMonth()+1,d:new Date().getDate()};
+var dateObj=new Date(dd.y,dd.mo-1,dd.d);
+function score(p){var m=p.metricas||{};if(isNum(m.views))return{v:m.views,l:'views'};if(isNum(m.likes))return{v:m.likes,l:'curtidas'};return{v:0,l:''}}
+function who(b,extra){return '<span class="who"><i class="sw" style="--c:'+esc(b.cor)+'"></i>'+esc(b.nome)+(extra||'')+'</span>'}
+function star(b){return b.prioridade==='alta'?'<span class="star" title="prioridade alta" aria-label="prioridade alta">★</span>':''}
+function noHour(p){return p.hora_desconhecida===true||!hm(p.publicado_em)}
+function relDay(iso){var d=ymd(iso),r=ymd(ref);if(!d||!r)return '—';var n=Math.round((Date.UTC(r.y,r.mo-1,r.d)-Date.UTC(d.y,d.mo-1,d.d))/864e5);return n<=0?'hoje':'há '+n+' d'}
+function whenEl(iso,cls,semHora){if(!iso)return '';if(semHora){var d=ymd(iso);return '<time class="'+(cls||'when')+'" datetime="'+esc(iso)+'" title="'+(d?pad(d.d)+'/'+pad(d.mo)+'/'+d.y+' · ':'')+'hora não disponível">'+esc(relDay(iso))+'</time>'}return '<time class="'+(cls||'when')+'" datetime="'+esc(iso)+'" title="'+esc(absLabel(iso))+'">'+esc(relTime(iso,ref))+'</time>'}
+function showGancho(p){var g=String(p.gancho==null?'':p.gancho).trim(),t=String(p.tema==null?'':p.tema).trim();if(!g)return false;var gl=g.toLowerCase(),tl=t.toLowerCase();return !(tl&&(tl.indexOf(gl)===0||gl.indexOf(tl)===0))}
+function janelaLabel(){
+  if(M.janela_label)return String(M.janela_label);
+  var j=D.janela||{},a=Date.parse(j.de),b=Date.parse(j.ate);
+  if(isNaN(a)||isNaN(b)||b<=a)return 'Janela 24h';
+  var h=(b-a)/36e5;if(h<=48)return 'Janela '+Math.round(h)+'h';
+  var da=ymd(j.de),db=ymd(j.ate);
+  var n=(da&&db)?Math.round((Date.UTC(db.y,db.mo-1,db.d)-Date.UTC(da.y,da.mo-1,da.d))/864e5):Math.round(h/24);
+  return 'Cobre '+n+' '+plural(n,'dia');
+}
+function moreLink(url,label){if(!url)return '';return '<a class="more" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||'Abrir')+' '+ico('arrow')+'</a>'}
+function spark(series,cor){var s=arr(series).filter(isNum);if(s.length<2)return '<span class="dash">—</span>';var mn=Math.min.apply(null,s),mx=Math.max.apply(null,s),rg=(mx-mn)||1;var pts=s.map(function(v,i){return (i/(s.length-1)*100).toFixed(1)+','+(23-(v-mn)/rg*20).toFixed(1)}).join(' ');return '<svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" pathLength="1" style="stroke:'+esc(cor)+'"/></svg>'}
+function diffMark(a,b){
+  var A=String(a==null?'':a),Bs=String(b==null?'':b);
+  if(!A||!Bs)return{a:A?esc(A):'<span class="dash">—</span>',b:Bs?'<mark>'+esc(Bs)+'</mark>':'<span class="dash">—</span>'};
+  var wa=A.split(/(\s+)/),wb=Bs.split(/(\s+)/),i=0,j=0;
+  while(i<wa.length&&i<wb.length&&wa[i]===wb[i])i++;
+  while(j<wa.length-i&&j<wb.length-i&&wa[wa.length-1-j]===wb[wb.length-1-j])j++;
+  function m(w){var pre=w.slice(0,i).join(''),mid=w.slice(i,w.length-j).join(''),suf=w.slice(w.length-j).join('');return esc(pre)+(mid?'<mark>'+esc(mid)+'</mark>':'')+esc(suf)}
+  return{a:m(wa),b:m(wb)};
+}
+function metric(label,id,v){return '<span title="'+esc(label)+'">'+ico(id)+'<span class="sr">'+esc(label)+': </span>'+fmtNum(v)+'</span>'}
+
+/* ——— masthead ——— */
+function renderMasthead(){
+  var reds=alertas.filter(function(a){return a.nivel==='vermelho'}).length;
+  var n=alertas.length;
+  var lead=D.lead||tldr[0]||'Sem manchete registrada para este dia.';
+  var h='<div class="rule-double"></div>'
+   +'<div class="mast-top"><span>Radar · '+esc(brand.nome)+' · edição nº '+esc(M.edicao!=null?M.edicao:'—')+'</span><span>'+esc(janelaLabel())+' · '+comps.length+' '+plural(comps.length,'concorrente')+'</span></div>'
+   +'<div class="mast-body">'
+   +'<div class="mast-date"><span class="d-day">'+pad(dd.d)+'</span><span class="d-mon"><span class="d-m">'+MON[dd.mo-1]+'</span><span class="d-y">'+dd.y+'</span></span></div>'
+   +'<div class="mast-text"><p class="d-wd">'+WD[dateObj.getDay()]+'</p><p class="lead"><span class="l-tag">Manchete do dia</span>'+esc(lead)+'</p></div>'
+   +(reds>0?'<div class="stamp" role="note" aria-label="'+n+' '+plural(n,'alerta')+', '+reds+' '+plural(reds,'vermelho')+'">'+n+' '+plural(n,'alerta')+'</div>':'')
+   +'</div><div class="rule-hair"></div>';
+  $('#masthead').innerHTML=h;
+  doc.title='Radar · '+brand.nome+' · '+pad(dd.d)+' '+MON[dd.mo-1].toLowerCase()+' '+dd.y;
+  var sub=$('#side-sub');if(sub)sub.textContent=pad(dd.d)+' '+MON[dd.mo-1]+' · Nº '+(M.edicao!=null?M.edicao:'—');
+}
+
+/* ——— o dia em 24h ——— */
+function renderDia(){
+  var lanes=ALL.length||1;
+  var maxS=Math.max.apply(null,posts.map(function(p){return score(p).v}).concat([1]));
+  var timed=posts.map(function(p){var t=noHour(p)?null:hm(p.publicado_em);return t?{p:p,x:(t.h+t.m/60)/24*100}:null}).filter(Boolean).sort(function(a,b){return a.x-b.x});
+  var semHora=posts.filter(noHour).slice().sort(function(a,b){var ia=ALL.indexOf(B[a.slug]),ib=ALL.indexOf(B[b.slug]);return (ia<0?99:ia)-(ib<0?99:ib)});
+  var ticks='';for(var i=0;i<=24;i++)ticks+='<i class="tick'+(i%6===0?' major':'')+'" style="left:'+(i/24*100)+'%"></i>';
+  var laneEls=ALL.map(function(b,i){return '<i class="lane" style="top:'+((i+.5)/lanes*100)+'%"></i>'}).join('');
+  var dots=timed.map(function(o,i){
+    var p=o.p,b=bof(p.slug),sc=score(p);var li=ALL.indexOf(B[p.slug]);if(li<0)li=lanes-1;
+    var r=4+13*Math.sqrt(sc.v/maxS);var y=(li+.5)/lanes*100;
+    var tt=b.nome+' · '+chName(p.canal)+' · '+(p.tema||'—')+' · '+fmtNum(sc.v)+(sc.l?' '+sc.l:'')+' · '+hhmm(p.publicado_em);
+    var tag=p.url?'a':'span';
+    return '<'+tag+(p.url?' href="'+esc(p.url)+'" target="_blank" rel="noopener"':'')+' class="dot" style="left:'+o.x.toFixed(2)+'%;top:'+y.toFixed(1)+'%;width:'+(2*r).toFixed(1)+'px;height:'+(2*r).toFixed(1)+'px;background:'+esc(b.cor)+';animation-delay:'+(350+i*55)+'ms" title="'+esc(tt)+'" aria-label="'+esc(tt)+'"></'+tag+'>';
+  }).join('');
+  var hollow=semHora.map(function(p,i){
+    var b=bof(p.slug),sc=score(p);var r=3+8*Math.sqrt(sc.v/maxS);var x=(i+.5)/semHora.length*100;
+    var tt=b.nome+' · '+chName(p.canal)+' · '+(p.tema||'—')+' · '+fmtNum(sc.v)+(sc.l?' '+sc.l:'')+' · sem hora';
+    var tag=p.url?'a':'span';
+    return '<'+tag+(p.url?' href="'+esc(p.url)+'" target="_blank" rel="noopener"':'')+' class="dot hollow" style="--c:'+esc(b.cor)+';left:'+x.toFixed(2)+'%;top:50%;width:'+(2*r).toFixed(1)+'px;height:'+(2*r).toFixed(1)+'px;animation-delay:'+(350+(timed.length+i)*55)+'ms" title="'+esc(tt)+'" aria-label="'+esc(tt)+'"></'+tag+'>';
+  }).join('');
+  var nohourH=semHora.length?'<div class="tl-nohour" role="img" aria-label="'+semHora.length+' '+plural(semHora.length,'post')+' sem hora conhecida"><span class="tl-nh-l">sem hora ('+semHora.length+')</span><div class="tl-nh-track">'+hollow+'</div></div>':'';
+  var axis='';[0,6,12,18,24].forEach(function(h){axis+='<span style="left:'+(h/24*100)+'%">'+pad(h)+'h</span>'});
+  var counts={};posts.forEach(function(p){counts[p.slug]=(counts[p.slug]||0)+1});
+  var legend=ALL.map(function(b){return '<li><i class="sw" style="--c:'+esc(b.cor)+'"></i>'+esc(b.nome)+(b.own?' <span class="cnt">(você)</span>':'')+' <span class="cnt">'+(counts[b.slug]||0)+'</span></li>'}).join('');
+  var r=0,a=0,g=0;posts.forEach(function(p){if(p.impacto==='vermelho')r++;else if(p.impacto==='amarelo')a++;else if(p.impacto==='verde')g++});
+  var tot=r+a+g;
+  var thermo=tot?'<div class="thermo-bar" role="img" aria-label="'+r+' vermelho, '+a+' amarelo, '+g+' verde">'+(r?'<i style="--seg:var(--red);flex:'+r+'"></i>':'')+(a?'<i style="--seg:var(--amber);flex:'+a+'"></i>':'')+(g?'<i style="--seg:var(--green);flex:'+g+'"></i>':'')+'</div>':'<div class="thermo-bar none"></div>';
+  var vs=posts.map(function(p){return p.vs_mediana_14d}).filter(isNum).sort(function(x,y){return x-y});
+  var med=vs.length?(vs.length%2?vs[(vs.length-1)/2]:(vs[vs.length/2-1]+vs[vs.length/2])/2):null;
+  var kp=(D.kpis&&typeof D.kpis==='object')?D.kpis:{};var has7=isNum(kp.delta_eng_7d);
+  var distinct=vs.filter(function(v,i){return vs.indexOf(v)===i}).length;
+  var bh=M.baseline_hoje;if(bh==null)bh=!!(M.baseline_data&&D.data&&M.baseline_data===D.data);
+  var baseline=bh===true||('delta_eng_7d' in kp&&kp.delta_eng_7d===null)||(!has7&&distinct<2);
+  var dEng=has7?kp.delta_eng_7d:(med!=null?med-1:null);var dLbl=has7&&!baseline?'Δ eng · 7d':'Δ eng · mediana 14d';
+  var kpiEng=baseline?'<span class="kpi-v">—<small>baseline · começa amanhã</small></span>':'<span class="kpi-v'+(isNum(dEng)?(dEng>0?' pos':dEng<0?' neg':''):'')+'">'+fmtSPct(dEng)+'</span>';
+  var reds=alertas.filter(function(x){return x.nivel==='vermelho'}).length;
+  var nav=M.nav||{};
+  var navH='<nav class="daynav" aria-label="Navegação entre dias">'
+    +(nav.ontem?'<a href="'+esc(nav.ontem)+'">← ontem</a>':'<span class="dis">← ontem</span>')+'<span class="dis">·</span>'
+    +(nav.indice?'<a href="'+esc(nav.indice)+'">índice</a>':'<span class="dis">índice</span>')+'<span class="dis">·</span>'
+    +(nav.amanha?'<a href="'+esc(nav.amanha)+'">amanhã →</a>':'<span class="dis">amanhã →</span>')
+    +'</nav>';
+  var h='<div class="dia-grid"><div class="tl-wrap">'
+   +'<div class="dia-h"><span class="lbl">O dia em 24h <span class="lbl-sub">· hora local'+(M.fuso?' · '+esc(M.fuso):'')+'</span></span><span class="lbl">'+posts.length+' '+plural(posts.length,'post')+'</span></div>'
+   +'<div class="tl"><div class="tl-track" role="img" aria-label="Linha do tempo com um ponto por post, das 00h às 24h">'+laneEls+ticks+dots+(timed.length?'':'<span class="tl-empty">'+(semHora.length?'Nenhum post com hora conhecida.':'Nenhum post na janela.')+'</span>')+'</div><div class="tl-axis" aria-hidden="true">'+axis+'</div>'+nohourH+'</div>'
+   +'<ul class="legend" aria-label="Legenda de cores">'+legend+'</ul>'
+   +'</div><div class="dia-side">'
+   +'<div class="thermo"><span class="lbl">Termômetro de impacto</span>'+thermo+'<div class="thermo-l"><span><i class="sq" style="--seg:var(--red)"></i>'+r+' vermelho</span><span><i class="sq" style="--seg:var(--amber)"></i>'+a+' amarelo</span><span><i class="sq" style="--seg:var(--green)"></i>'+g+' verde</span></div></div>'
+   +'<div class="kpis">'
+   +'<div class="kpi"><span class="kpi-v">'+posts.length+'</span><span class="kpi-l">Posts novos</span></div>'
+   +'<div class="kpi"><span class="kpi-v">'+alertas.length+(reds?'<small>'+reds+' vermelho'+(reds>1?'s':'')+'</small>':'')+'</span><span class="kpi-l">Alertas</span></div>'
+   +'<div class="kpi">'+kpiEng+'<span class="kpi-l">'+dLbl+'</span></div>'
+   +'<div class="kpi"><span class="kpi-v">'+site.length+'</span><span class="kpi-l">Mudanças site/preço</span></div>'
+   +'</div></div></div>'+navH;
+  $('#dia').innerHTML=h;
+}
+
+/* ——— seções ——— */
+function rTldr(){
+  if(!tldr.length)return{html:'<p class="empty">Sem resumo registrado para este dia.</p>',meta:''};
+  return{html:'<ol class="tldr">'+tldr.map(function(t,i){return '<li><span class="n">'+pad(i+1)+'</span><p>'+esc(t)+'</p></li>'}).join('')+'</ol>',meta:tldr.length+' '+plural(tldr.length,'ponto')};
+}
+function rAlertas(){
+  if(!alertas.length)return{html:'<p class="empty">Nenhum alerta hoje.</p>',meta:'tudo calmo'};
+  var ord={vermelho:0,amarelo:1,verde:2};
+  function rk(a){return ord[a.nivel]!=null?ord[a.nivel]:9}
+  var list=alertas.slice().sort(function(a,b){return rk(a)-rk(b)});
+  var reds=list.filter(function(a){return a.nivel==='vermelho'}).length;
+  return{html:'<div class="alerts">'+list.map(function(a){var b=bof(a.slug);var lv=a.nivel||'amarelo';
+    return '<article class="alert '+esc(lv)+'"><div class="alert-h"><span class="badge '+esc(lv)+'">'+esc(lv)+'</span>'+who(b)+'</div>'
+     +'<h3>'+esc(a.titulo||'(sem título)')+'</h3>'
+     +'<div class="alert-cols"><div><span class="lbl">Por que importa</span><p>'+esc(a.porque||'—')+'</p></div><div><span class="lbl">O que fazer</span><p>'+esc(a.acao||'—')+'</p></div></div>'
+     +(a.url?'<div class="alert-f">'+moreLink(a.url,'Ver fonte')+'</div>':'')+'</article>'}).join('')+'</div>',
+    meta:reds+' '+plural(reds,'vermelho')+' · '+(list.length-reds)+' '+plural(list.length-reds,'amarelo')};
+}
+function rPlacar(){
+  var rows=ALL.map(function(b){
+    var ps=perfis.filter(function(p){return p.slug===b.slug});
+    var seg=null,est=false,ddl=null,d7=null,serie=null,serieMax=-1,canais=0,main=null,links=[];
+    ps.forEach(function(p){
+      if(isNum(p.seguidores)){seg=(seg||0)+p.seguidores;canais++;if(p.estimado||p.coletado===false)est=true;
+        if(arr(p.serie_14d).length>1&&p.seguidores>serieMax){serieMax=p.seguidores;serie=p.serie_14d}}
+      if(isNum(p.delta_dia))ddl=(ddl||0)+p.delta_dia;
+      if(isNum(p.delta_7d))d7=(d7||0)+p.delta_7d;
+      if(p.url){links.push(p);if(!main||(isNum(p.seguidores)&&p.seguidores>(isNum(main.seguidores)?main.seguidores:-1)))main=p}
+    });
+    var bp=posts.filter(function(p){return p.slug===b.slug});
+    var er=bp.map(function(p){return p.eng_rate}).filter(isNum);
+    var eng=er.length?er.reduce(function(a,c){return a+c},0)/er.length:null;
+    var best=null;bp.forEach(function(p){if(isNum(p.vs_mediana_14d)&&(!best||p.vs_mediana_14d>best.vs_mediana_14d))best=p});
+    return{b:b,seg:seg,est:est,dd:ddl,d7:d7,posts:bp.length,eng:eng,serie:serie,best:best,canais:canais,main:main,links:links};
+  });
+  if(!perfis.length&&!posts.length)return{html:'<p class="empty">Sem perfis coletados hoje.</p>',meta:'',empty:true};
+  var mx=Math.max.apply(null,rows.map(function(r){return r.seg||0}).concat([1]));
+  rows.sort(function(a,b){return (b.seg||0)-(a.seg||0)});
+  var h='<div class="placar-wrap"><table class="placar"><thead><tr><th scope="col">Concorrente</th><th scope="col" class="num">Seguidores</th><th scope="col" class="num">Δ dia</th><th scope="col" class="num">Δ 7d</th><th scope="col" class="num">Posts 24h</th><th scope="col" class="num">Eng. médio</th><th scope="col">14 dias</th><th scope="col">Melhor post</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    var pct=r.seg?(r.seg/mx*100):0;
+    var nm=who(r.b,star(r.b)+(r.b.own?' <span class="cnt">(você)</span>':''));
+    if(r.main)nm='<a class="plink" href="'+esc(r.main.url)+'" target="_blank" rel="noopener" title="abrir perfil'+(r.main.handle?' @'+esc(String(r.main.handle).replace(/^@/,'')):'')+'">'+nm+'</a>';
+    var chl=r.links.map(function(p){var hd=p.handle?'@'+String(p.handle).replace(/^@/,''):'';return '<a href="'+esc(p.url)+'" target="_blank" rel="noopener" title="'+esc(chName(p.canal)+(hd?' · '+hd:''))+'" aria-label="'+esc(chName(p.canal)+(hd?' '+hd:''))+'">'+chIco(p.canal)+'</a>'}).join('');
+    var hd0=r.main&&r.main.handle?'@'+esc(String(r.main.handle).replace(/^@/,''))+' · ':'';
+    h+='<tr'+(r.b.own?' class="own"':'')+'><th scope="row">'+nm+'<span class="sub">'+hd0+(r.canais?r.canais+' '+plural(r.canais,'canal','canais'):'sem coleta')+(chl?' · '+chl:'')+'</span></th>'
+     +'<td class="num"><span title="'+(r.est?'inclui valor estimado ou não coletado hoje':'')+'">'+(r.est&&r.seg!=null?'~':'')+fmtNum(r.seg)+'</span><div class="bar" aria-hidden="true"><i style="--w:'+pct.toFixed(1)+'%;--c:'+esc(r.b.cor)+'"></i></div></td>'
+     +'<td class="num'+(isNum(r.dd)?(r.dd>0?' pos':r.dd<0?' neg':''):'')+'">'+fmtDelta(r.dd)+'</td>'
+     +'<td class="num'+(isNum(r.d7)?(r.d7>0?' pos':r.d7<0?' neg':''):'')+'">'+fmtDelta(r.d7)+'</td>'
+     +'<td class="num">'+r.posts+'</td>'
+     +'<td class="num">'+fmtPct(r.eng)+'</td>'
+     +'<td>'+spark(r.serie,r.b.cor)+'</td>'
+     +'<td class="best">'+(r.best?'<a href="'+esc(r.best.url||'#')+'" target="_blank" rel="noopener" title="'+esc(r.best.tema||'')+'">'+esc(r.best.tema||'post')+'</a><span class="m">'+fmtMult(r.best.vs_mediana_14d)+'</span>':'<span class="dash">—</span>')+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  return{html:h,meta:rows.length+' perfis · '+perfis.length+' canais'};
+}
+function rFeed(){
+  var best=null;posts.forEach(function(p){if(isNum(p.vs_mediana_14d)&&(!best||p.vs_mediana_14d>best.vs_mediana_14d))best=p});
+  if(!best&&posts.length){best=posts.slice().sort(function(a,b){return score(b).v-score(a).v})[0]}
+  var canais=[],formatos=[];posts.forEach(function(p){if(p.canal&&canais.indexOf(p.canal)<0)canais.push(p.canal);if(p.formato&&formatos.indexOf(p.formato)<0)formatos.push(p.formato)});
+  function grp(label,items){return '<div class="fg" role="group" aria-label="Filtrar por '+esc(label)+'"><span class="fg-l">'+esc(label)+'</span>'+items.join('')+'</div>'}
+  function chip(g,v,inner){return '<button type="button" class="chip f" data-g="'+esc(g)+'" data-v="'+esc(v)+'" aria-pressed="false">'+inner+'</button>'}
+  var IMP={vermelho:'red',amarelo:'amber',verde:'green'};
+  var tools='<div class="feed-tools"><div class="fgroups">'
+   +grp('concorrente',ALL.map(function(b){return chip('slug',b.slug,'<i class="sw" style="--c:'+esc(b.cor)+'"></i>'+esc(b.nome))}))
+   +(canais.length?grp('canal',canais.map(function(c){return chip('canal',c,chIco(c)+esc(chName(c)))})):'')
+   +(formatos.length?grp('formato',formatos.map(function(f){return chip('formato',f,esc(f))})):'')
+   +grp('impacto',['vermelho','amarelo','verde'].map(function(i){return chip('impacto',i,'<i class="sq" style="--seg:var(--'+IMP[i]+')"></i>'+i)}))
+   +'</div><div class="frow"><label class="search">'+ico('search')+'<input id="feed-q" type="search" placeholder="Buscar tema, gancho, marca…" aria-label="Buscar posts" autocomplete="off"></label>'
+   +'<button type="button" class="tbtn" id="feed-sort" aria-pressed="false" title="Alternar ordenação">ordenar: por engajamento (vs mediana)</button>'
+   +'<span class="count" id="feed-count" aria-live="polite"></span></div></div>';
+  var cards=posts.map(function(p){
+    var b=bof(p.slug),m=p.metricas||{};var isB=p===best&&posts.length>1;
+    var mets='';
+    if('likes' in m)mets+=metric('curtidas','heart',m.likes);
+    if('comentarios' in m)mets+=metric('comentários','comment',m.comentarios);
+    if('views' in m)mets+=metric('views','eye',m.views);
+    if('shares' in m)mets+=metric('compartilhamentos','share',m.shares);
+    var vs=p.vs_mediana_14d;
+    var text=[b.nome,p.canal,p.formato,p.tema,p.gancho,p.cta].join(' ').toLowerCase();
+    return '<article class="card'+(isB?' destaque':'')+'" tabindex="-1" style="--c:'+esc(b.cor)+'" data-slug="'+esc(p.slug)+'" data-canal="'+esc(p.canal||'')+'" data-formato="'+esc(p.formato||'')+'" data-impacto="'+esc(p.impacto||'')+'" data-eng="'+(isNum(vs)?vs:-1)+'" data-t="'+(Date.parse(p.publicado_em)||0)+'" data-text="'+esc(text)+'" aria-label="'+esc(b.nome+' · '+chName(p.canal)+' · '+(p.tema||''))+'">'
+     +(isB?'<div class="tag-best">Melhor post do dia'+(isNum(vs)?' · ▲ '+fmtMult(vs)+' a mediana':'')+'</div>':'')
+     +'<header class="card-h"><span class="avatar" aria-hidden="true">'+esc(initials(b.nome))+'</span><span class="card-who"><b>'+esc(b.nome)+'</b><span class="card-ch">'+chIco(p.canal)+esc(chName(p.canal))+(p.formato?' · '+esc(p.formato):'')+'</span></span>'+whenEl(p.publicado_em,'when',noHour(p))+'</header>'
+     +'<h3 class="card-t">'+esc(p.tema||'(sem tema)')+'</h3>'
+     +(showGancho(p)?'<p class="card-g">“'+esc(String(p.gancho).trim())+'”</p>':'')
+     +(mets?'<div class="card-m">'+mets+'</div>':'')
+     +'<footer class="card-f">'+(p.impacto?'<span class="badge '+esc(p.impacto)+'">'+esc(p.impacto)+'</span>':'')
+     +(isNum(vs)?'<span class="vs'+(vs<1?' down':'')+'" title="engajamento vs mediana dos últimos 14 dias">'+(vs>=1?'▲':'▼')+' '+fmtMult(vs)+' mediana</span>':'')
+     +(isNum(p.eng_rate)?'<span class="chip" title="taxa de engajamento">eng '+fmtPct(p.eng_rate)+'</span>':'')
+     +moreLink(p.url,'Abrir post')+'</footer></article>';
+  });
+  perfis.filter(function(p){return p.coletado===false}).forEach(function(p){
+    var b=bof(p.slug);
+    cards.push('<article class="card nc" style="--c:'+esc(b.cor)+'" data-slug="'+esc(p.slug)+'" data-canal="'+esc(p.canal||'')+'" data-nc="1" aria-label="'+esc(b.nome+' · '+chName(p.canal)+' · não coletado')+'">'
+     +'<header class="card-h"><span class="avatar" aria-hidden="true">'+esc(initials(b.nome))+'</span><span class="card-who"><b>'+esc(b.nome)+'</b><span class="card-ch">'+chIco(p.canal)+esc(chName(p.canal))+'</span></span></header>'
+     +'<p class="nc-t">Não coletado hoje.</p><p class="nc-r">'+esc(p.erro||'sem motivo registrado')+'</p></article>');
+  });
+  if(!posts.length&&!cards.length)return{html:'<p class="empty">Nenhum post novo na janela.</p>',meta:'0 posts',empty:true};
+  return{html:tools+'<div class="feed-grid" id="feed-grid">'+cards.join('')+'</div><p class="empty" id="feed-empty" hidden>Nenhum post com esses filtros.</p>',meta:posts.length+' '+plural(posts.length,'post')+' · '+canais.length+' '+plural(canais.length,'canal','canais')};
+}
+function rYoutube(){
+  if(!yts.length)return{html:'<p class="empty">Nenhum vídeo novo no YouTube.</p>',meta:'',empty:true};
+  return{html:'<div class="yts">'+yts.map(function(v){var b=bof(v.slug);var th=v.thumb||(v.video_id?'https://i.ytimg.com/vi/'+encodeURIComponent(v.video_id)+'/hqdefault.jpg':'');
+    return '<article class="yt" style="--c:'+esc(b.cor)+'"><a class="thumb" href="'+esc(v.url||'#')+'" target="_blank" rel="noopener" aria-label="Abrir vídeo: '+esc(v.titulo||'')+'"><span class="thumb-fb" aria-hidden="true">'+ico('play')+'</span>'+(th?'<img src="'+esc(th)+'" alt="" loading="lazy" data-fb="1">':'')+(v.duracao?'<span class="dur">'+esc(v.duracao)+'</span>':'')+(v.pico?'<span class="pico">▲ pico</span>':'')+'</a>'
+     +'<div class="yt-h">'+who(b)+'<span class="chip">'+(v.tipo==='short'?'Short':'Longo')+'</span></div>'
+     +'<h3>'+esc(v.titulo||'(sem título)')+'</h3>'
+     +'<div class="yt-m">'+metric('views','eye',v.views)+metric('curtidas','heart',v.likes)+metric('comentários','comment',v.comentarios)+whenEl(v.publicado_em,'when')+moreLink(v.url,'Assistir')+'</div></article>'}).join('')+'</div>',
+    meta:yts.length+' '+plural(yts.length,'vídeo')+(yts.some(function(v){return v.pico})?' · pico':'')};
+}
+function rSite(){
+  if(!site.length)return{html:'<p class="empty">Nenhuma mudança de site ou preço detectada.</p>',meta:'',empty:true};
+  return{html:'<div class="diffs">'+site.map(function(s){var b=bof(s.slug),d=diffMark(s.antes,s.depois);
+    return '<article class="diff" style="--c:'+esc(b.cor)+'"><div class="diff-h">'+who(b)+'<span class="chip">'+esc(s.tipo||'mudança')+'</span><span class="lbl">'+esc(host(s.url))+'</span>'+(s.detectado_em?'<time class="when" datetime="'+esc(s.detectado_em)+'" title="'+esc(absLabel(s.detectado_em))+'">detectado '+esc(hhmm(s.detectado_em))+'</time>':'')+'</div>'
+     +'<div class="diff-cols"><div><span class="lbl">Antes</span><p>'+d.a+'</p></div><div><span class="lbl">Depois</span><p>'+d.b+'</p></div></div>'
+     +(s.url?'<div class="diff-f">'+moreLink(s.url,'Ver página')+'</div>':'')+'</article>'}).join('')+'</div>',
+    meta:site.length+' '+plural(site.length,'mudança')};
+}
+function rAds(){
+  if(!ads.length)return{html:'<p class="empty">Nenhum anúncio ativo detectado.</p>',meta:'',empty:true};
+  var novos=ads.filter(function(a){return a&&a.novo}).length;
+  return{html:'<div class="ads">'+ads.map(function(a){var b=bof(a.slug);var days=daysBetween(a.ativo_desde,D.data);
+    return '<article class="ad" style="--c:'+esc(b.cor)+'"><div class="ad-h">'+who(b)+(a.plataforma?'<span class="chip">'+esc(a.plataforma)+'</span>':'')+(a.formato?'<span class="chip">'+esc(a.formato)+'</span>':'')+(a.novo?'<span class="badge novo">novo</span>':'')+'</div>'
+     +'<p class="ad-t">“'+esc(a.texto||'(sem texto capturado)')+'”</p>'
+     +'<div class="ad-f"><span>'+(days!=null?'rodando há '+days+' '+plural(days,'dia'):'início desconhecido')+(a.ativo_desde?' · desde '+esc(absLabel(a.ativo_desde)):'')+'</span>'+moreLink(a.url,'Ads Library')+'</div></article>'}).join('')+'</div>',
+    meta:ads.length+' '+plural(ads.length,'anúncio')+' · '+novos+' novo'+(novos===1?'':'s')};
+}
+function rPadroes(){
+  if(!padroes.length)return{html:'<p class="empty">Nenhum padrão relevante identificado hoje.</p>',meta:'',empty:true};
+  return{html:'<ul class="padroes">'+padroes.map(function(p){return '<li><span class="sqs" aria-label="'+esc(arr(p.slugs).map(function(s){return bof(s).nome}).join(', '))+'">'+arr(p.slugs).map(function(s){return '<i style="--c:'+esc(bof(s).cor)+'" title="'+esc(bof(s).nome)+'"></i>'}).join('')+'</span><p>'+esc(p.texto||'')+'</p>'+(p.tipo?'<span class="chip">'+esc(p.tipo)+'</span>':'')+'</li>'}).join('')+'</ul>',meta:padroes.length+' '+plural(padroes.length,'padrão','padrões')};
+}
+function rOpps(){
+  if(!opps.length)return{html:'<p class="empty">Nenhuma oportunidade registrada hoje.</p>',meta:'',empty:true};
+  return{html:'<ol class="opps">'+opps.map(function(o,i){var n=isNum(o.n)?o.n:i+1;
+    return '<li class="opp"><span class="opp-n" aria-hidden="true">'+pad(n)+'</span><div class="opp-b"><p class="opp-a"><span class="sr">'+n+'. </span>'+esc(o.acao||'')+'</p><div class="opp-m">'+(o.baseado_em?'<span>baseado em <a href="'+esc(o.baseado_em)+'" target="_blank" rel="noopener">'+esc(host(o.baseado_em))+'</a></span>':'')+(o.esforco?'<span>· esforço <b class="esf-'+esc(o.esforco)+'">'+esc(o.esforco)+'</b></span>':'')+'</div></div></li>'}).join('')+'</ol>',meta:opps.length+' '+plural(opps.length,'ação','ações')};
+}
+function rMencoes(){
+  if(!menc.length)return{html:'<p class="empty">Nenhuma menção relevante hoje.</p>',meta:'',empty:true};
+  var SL={neg:'negativo',pos:'positivo',neu:'neutro'};
+  return{html:'<ul class="mentions">'+menc.map(function(m){var b=bof(m.slug);var s=m.sentimento||'neu';
+    return '<li class="mention"><i class="sent '+esc(s)+'" title="sentimento '+esc(SL[s]||s)+'" role="img" aria-label="sentimento '+esc(SL[s]||s)+'"></i><span class="src">'+esc(m.fonte||'fonte')+'</span><span class="m-t">'+(m.url?'<a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.titulo||m.url)+'</a>':esc(m.titulo||'—'))+who(b)+'</span>'+(m.tema?'<span class="chip">'+esc(m.tema)+'</span>':'')+'</li>'}).join('')+'</ul>',
+    meta:menc.length+' '+plural(menc.length,'menção','menções')};
+}
+function rLog(){
+  if(!log.length)return{html:'<p class="empty">Log de coleta vazio.</p>',meta:''};
+  var ok=0,pa=0,fa=0;log.forEach(function(l){if(l.status==='ok')ok++;else if(l.status==='parcial')pa++;else if(l.status==='falhou')fa++});
+  return{html:'<div class="log-wrap"><table class="log"><thead><tr><th scope="col">Concorrente</th><th scope="col">Canal</th><th scope="col">Status</th><th scope="col">Método</th><th scope="col">Motivo</th></tr></thead><tbody>'
+    +log.map(function(l){var b=bof(l.slug);return '<tr><th scope="row">'+who(b)+'</th><td>'+esc(chName(l.canal))+'</td><td><span class="st '+esc(l.status||'')+'">'+esc(l.status||'—')+'</span></td><td>'+esc(l.metodo||'—')+'</td><td class="motivo">'+esc(l.motivo||'—')+'</td></tr>'}).join('')+'</tbody></table></div>',
+    meta:ok+' ok · '+pa+' parcial · '+fa+' falhou'};
+}
+function renderColofao(){
+  var f=M.fontes!=null?M.fontes:log.length;
+  var base=M.baseline_data?absLabel(M.baseline_data):'—';
+  var jan=D.janela||{};
+  $('#colofao').innerHTML='<div class="rule-double"></div><p>gerado às '+esc(hhmm(D.gerado_em))+' · '+f+' '+plural(f,'fonte')+' · '+esc(M.formula||'eng_rate = (likes+comentários)/seguidores · vídeo: vs mediana de views 14d')+' · dados públicos, sem PII · baseline de '+esc(base)+'</p>'
+   +'<p>Radar · '+esc(brand.nome)+' · edição nº '+esc(M.edicao!=null?M.edicao:'—')+(jan.de?' · janela '+esc(absLabel(jan.de))+' → '+esc(absLabel(jan.ate)):'')+(M.fuso?' · '+esc(M.fuso):'')+'</p>';
+}
+
+var SEC={tldr:{t:'TL;DR',r:rTldr},alertas:{t:'Alertas',r:rAlertas},placar:{t:'Placar',r:rPlacar},feed:{t:'Feed de posts',r:rFeed},youtube:{t:'YouTube',r:rYoutube},site:{t:'Site & preços',r:rSite},anuncios:{t:'Anúncios',r:rAds},padroes:{t:'Padrões & tendências',r:rPadroes},oportunidades:{t:'Oportunidades',r:rOpps},mencoes:{t:'Menções',r:rMencoes},log:{t:'Log de coleta',r:rLog}};
+var GROUPS={conteudo:['feed','youtube'],anuncios:['anuncios'],lancamentos:['site'],benchmark:['placar'],reputacao:['mencoes']};
+function order(objs){
+  var moved=[];arr(objs).forEach(function(o){(GROUPS[o]||[]).forEach(function(s){if(moved.indexOf(s)<0)moved.push(s)})});
+  var rest=['placar','feed','youtube','site','anuncios'].filter(function(s){return moved.indexOf(s)<0});
+  var out=['tldr','alertas'].concat(moved,rest,['padroes','oportunidades']);
+  if(moved.indexOf('mencoes')<0)out.push('mencoes');
+  out.push('log');return out;
+}
+function safe(fn,label){try{return fn()}catch(e){if(window.console)console.error('[radar] '+label,e);return{html:'<div class="err">Erro ao renderizar “'+esc(label)+'”: '+esc(e&&e.message||e)+'</div>',meta:''}}}
+
+function renderSections(){
+  var ids=order(M.objetivos),wrap=$('#sections'),toc=$('#toc'),h='',t='',k=0;
+  var hideEmpty=M.ocultar_secoes_vazias===true;
+  ids.forEach(function(id){
+    var s=SEC[id];if(!s)return;var r=safe(s.r,s.t)||{html:''};
+    if(hideEmpty&&r.empty)return;
+    k++;var n='§'+pad(k);
+    h+='<section class="sec reveal" id="'+id+'" aria-labelledby="h-'+id+'" style="--i:'+(k+1)+'"><div class="sec-h"><span class="sec-n" aria-hidden="true">'+n+'</span><h2 class="sec-t" id="h-'+id+'">'+esc(s.t)+'</h2>'+(r.meta?'<span class="sec-meta">'+r.meta+'</span>':'')+'</div>'+r.html+'</section>';
+    t+='<li><a href="#'+id+'"><span class="n">'+n+'</span>'+esc(s.t)+'</a></li>';
+  });
+  wrap.innerHTML=h;toc.innerHTML=t;
+}
+
+/* ——— interações ——— */
+function initFeed(){
+  var grid=$('#feed-grid');if(!grid)return;
+  var q=$('#feed-q'),sortBtn=$('#feed-sort'),count=$('#feed-count'),emptyEl=$('#feed-empty');
+  var f={slug:null,canal:null,formato:null,impacto:null},byTime=false;
+  var cards=$$('.card',grid);var real=cards.filter(function(c){return !c.dataset.nc});
+  function apply(){
+    var s=(q.value||'').trim().toLowerCase(),shown=0;
+    cards.forEach(function(c){
+      var d=c.dataset,ok=(!f.slug||d.slug===f.slug)&&(!f.canal||d.canal===f.canal);
+      if(d.nc){ok=ok&&!s&&!f.formato&&!f.impacto}
+      else{ok=ok&&(!f.formato||d.formato===f.formato)&&(!f.impacto||d.impacto===f.impacto)&&(!s||d.text.indexOf(s)>=0);if(ok)shown++}
+      c.hidden=!ok;
+    });
+    count.textContent='mostrando '+shown+' de '+real.length;
+    emptyEl.hidden=shown>0||!real.length;
+  }
+  function sort(){
+    function kt(c){return c.dataset.nc?Infinity:(+c.dataset.t||0)}function ke(c){return c.dataset.nc?-Infinity:(+c.dataset.eng)}
+    var arrc=cards.slice().sort(function(a,b){return byTime?(kt(a)-kt(b)):(ke(b)-ke(a))});
+    arrc.forEach(function(c){grid.appendChild(c)});
+    sortBtn.textContent='ordenar: '+(byTime?'por hora':'por engajamento (vs mediana)');
+    sortBtn.setAttribute('aria-pressed',String(byTime));
+  }
+  $$('.chip.f').forEach(function(ch){ch.addEventListener('click',function(){var g=ch.dataset.g,v=ch.dataset.v;f[g]=(f[g]===v)?null:v;$$('.chip.f[data-g="'+g+'"]').forEach(function(o){o.setAttribute('aria-pressed',String(f[g]===o.dataset.v))});apply()})});
+  q.addEventListener('input',apply);
+  sortBtn.addEventListener('click',function(){byTime=!byTime;sort()});
+  apply();sort();
+  window.__radarFocusMove=function(dir){
+    var vis=real.filter(function(c){return !c.hidden});if(!vis.length)return;
+    var cur=doc.activeElement&&doc.activeElement.closest?doc.activeElement.closest('.card'):null;
+    var i=vis.indexOf(cur);i=i<0?(dir>0?0:vis.length-1):Math.min(vis.length-1,Math.max(0,i+dir));
+    vis[i].focus({preventScroll:true});vis[i].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  };
+}
+function initThumbs(){$$('img[data-fb]').forEach(function(im){im.addEventListener('error',function(){im.remove()})})}
+function initSpy(){
+  var links=$$('#toc a');var secs=links.map(function(a){return $(a.getAttribute('href'))}).filter(Boolean);
+  function set(id){links.forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  if('IntersectionObserver' in window&&secs.length){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.id)})},{rootMargin:'-18% 0px -70% 0px',threshold:0});
+    secs.forEach(function(s){io.observe(s)});
+  }
+  var prog=$('#progress');
+  function onScroll(){var h=doc.documentElement;var max=h.scrollHeight-h.clientHeight;prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    if(h.scrollTop+h.clientHeight>=h.scrollHeight-4&&secs.length)set(secs[secs.length-1].id)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+function curTheme(){var t=doc.documentElement.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
+function toggleTheme(){var n=curTheme()==='dark'?'light':'dark';doc.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('radar-theme',n)}catch(e){}var b=$('#theme');if(b)b.setAttribute('aria-pressed',String(n==='dark'))}
+function initKeys(){
+  var b=$('#theme');if(b){b.addEventListener('click',toggleTheme);b.setAttribute('aria-pressed',String(curTheme()==='dark'))}
+  doc.addEventListener('keydown',function(e){
+    var t=e.target,tag=(t&&t.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='textarea'||tag==='select'||(t&&t.isContentEditable)){if(e.key==='Escape')t.blur();return}
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='/'){var q=$('#feed-q');if(q){e.preventDefault();q.focus();q.select();q.scrollIntoView({block:'center'})}}
+    else if(e.key==='t'||e.key==='T'){toggleTheme()}
+    else if(e.key==='j'||e.key==='k'){if(window.__radarFocusMove){e.preventDefault();window.__radarFocusMove(e.key==='j'?1:-1)}}
+  });
+}
+
+/* ——— go ——— */
+safe(function(){renderMasthead();return{}},'masthead');
+safe(function(){renderDia();return{}},'o dia em 24h');
+renderSections();
+safe(function(){renderColofao();return{}},'colofão');
+safe(function(){initFeed();return{}},'feed');
+initThumbs();initSpy();initKeys();
+})();
+</script>
+</body>
+</html>
